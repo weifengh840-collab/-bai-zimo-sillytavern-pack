@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>闭上眼睛数到四 · 江城大学</title>
+<style>
+:root{color-scheme:dark;--bg:#1c1019;--ink:#f3e9da;--dim:#d5baba;--gold:#f7ca7c;--line:#ffffff29}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at top right,#84334680,transparent 68%),var(--bg);min-height:100svh;font:16px/1.7 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}main{max-width:780px;padding:24px clamp(16px,5vw,44px) 42px;margin:auto}header,.bar,nav{display:flex;justify-content:space-between;align-items:center;gap:.65em;flex-wrap:wrap}header{padding-bottom:15px;border-bottom:1px solid var(--line);letter-spacing:.2em;font-size:.8rem;color:var(--gold)}header b{font-weight:500;color:var(--dim);letter-spacing:.08em}.wave{display:flex;align-items:center;gap:3px;height:24px}.wave i{width:2px;background:var(--gold);height:var(--len)}h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.35;font-weight:500;letter-spacing:.05em}h1{font-size:clamp(24px,6vw,38px);margin:25px 0 6px}h2{font-size:clamp(23px,5vw,31px);margin:10px 0 20px;outline:none}small,footer,summary,pre{font-size:13px;color:var(--dim)}article{margin:20px 0;border:1px solid #b9926847;border-radius:16px;padding:clamp(17px,4vw,32px);background:#2f1d25;box-shadow:0 20px 48px #0002}.bar{color:var(--gold);font-size:13px;letter-spacing:.07em}p{margin:.85em 0;text-wrap:pretty}#story{font-family:"Songti SC",serif;font-size:1.09rem;line-height:1.94}button{background:none;color:var(--dim);font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:44px}button:disabled{opacity:.38;cursor:default}button:hover:not(:disabled),button:focus-visible{outline:1px solid var(--gold);color:var(--gold)}#options{display:grid;gap:10px;margin-top:26px}#options button{display:flex;align-items:center;gap:14px;text-align:left;padding:13px 14px;color:var(--ink);background:#ffffff06}#options button:before{content:attr(data-no);font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums}#options button:hover{background:#96485880}nav{justify-content:flex-start;font-size:14px}details{margin:20px 0}summary{cursor:pointer}pre{white-space:pre-wrap;word-break:break-word;line-height:1.9}footer{padding-top:1em;border-top:1px solid var(--line)}a{color:var(--gold)}
+aside{border-left:2px solid #d4907f;padding:10px 14px;margin:12px 0;background:#fdc6b40e;color:#ffdece;font-size:15px}.look{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#e7bcab;margin:22px 0 0;gap:10px}label,input[type=checkbox]{cursor:pointer;accent-color:#f7ca7c;vertical-align:middle}label{padding:5px 0}input{width:18px;height:18px;margin:0 6px 0 0}#progress{font-variant-numeric:tabular-nums;color:var(--dim)}h1{letter-spacing:.1em}#options button{line-height:1.6}
+fieldset{display:grid;gap:3px;margin-top:.6em;border:1px solid var(--line);border-radius:10px;padding:8px 12px}legend{font-size:13px;color:var(--dim)}fieldset label{font-size:14px;min-height:40px}fieldset:disabled label{cursor:auto;opacity:.7}summary{cursor:pointer;color:var(--gold)}.wave i{width:4px;height:16px;border-radius:2px;background:linear-gradient(#ffc882 18%,transparent 18% 33%,#ffe8bf 33%)}.wave{gap:7px}h1{letter-spacing:.065em}#preset{margin:12px 0}#other{margin-left:0}
+</style>
+<main><header><span>江城大学　·　白家记事</span><div class="wave" id="wave" aria-hidden="true"></div><b>第 14 篇　/　K</b></header>
+<h1>闭上眼睛数到四</h1><small>去年那张日历　 /　 十一月八日　 /　 七天后</small>
+<details id="preset"><summary>试读前情 · <span id="state"></span></summary>
+<fieldset id="settings"><legend>四人近况可分别选择，开始后退回首页可改</legend>
+<label><input type="checkbox" id="f0">宁欣另有了先约电影的人，婚约仍在</label>
+<label><input type="checkbox" id="f1" checked>千花已转冷，与尼克公开交往</label>
+<label><input type="checkbox" id="f2" checked>倩云已习惯先问尼克的口味，私下亲近</label>
+<label><input type="checkbox" id="f3">悠米已多次先照顾尼克，心里仍牵挂你</label>
+</fieldset></details>
+<div class="look"><label><input type="checkbox" id="other"> 同时看场外戏</label><span id="progress"></span></div><article><div class="bar"><span id="where"></span><span id="index"></span></div>
+<h2 id="title" tabindex="-1"></h2><div id="story" aria-live="polite"></div><aside id="outside" hidden></aside><div id="options"></div></article>
+<nav><button id="prev">退回上一步</button><button id="reset">从头开始</button><button id="save">保存本页进度</button></nav>
+<small id="notice" role="status"></small>
+<details id="notes"><summary>本次选择 · 仅自己可见</summary><pre id="history"></pre></details>
+<footer>独立试读 · 四人都来过去年那场生日。沿用白和雅琳已能单独相约、白家熟识尼克、银夹与陶鸭已送到的示例。可勾选场外戏，白子墨只知道亲身经历的部分。按键记录手动保存在本浏览器，不联网，不改正式存档。</footer>
+<nav><button id="restore">恢复进度</button><button id="clear">删除已存进度</button></nav></main>
+<script>
+function play(moves,s){
+ if(!Array.isArray(s)||s.length!==4||s.some(f=>typeof f!=="boolean"))throw Error("前情无效");
+ const [n,h,c,y]=s,log=[];let i=0,current,result="",truth="",where="",branch=-1;
+ function scene(place,title,lines,options,away=""){
+    const block={place,title,lines,options,away};log.push(block);
+    if(!options.length||i===moves.length)throw block;
+    const k=moves[i++];if(!Number.isInteger(k)||k<0||k>=options.length)throw Error("选择超出范围");
+    block.answer=options[k];return k;
+ }
+ try{
+ const past=scene("去年十一月八日　·　白家餐厅","那天灯坏了十七秒",[
+ "“我闭眼以后，你们谁都不许走啊。”",
+ "你数到四，问了句都在吧。千花说不在。倩云憋着笑说她也不在。宁欣说张宁欣刚走，让她替自己吃第二块。",
+ "你正等着最后一个。耳边有个声音，近得让你肩膀一缩。“少爷，夏悠米也下班了。”",
+ "灯再亮时，四个人全挤在你椅子后面。倩云两只手都在接那碟翻了的柚子。宁欣给你一张日历，叫你把愿望讲给她听。"],["“明年还这样。我一伸手，你们就知道我要什么。”","接住滚下来的那瓣柚子，先问宁欣想许什么愿"]);
+ const call=scene("今年十一月八日　·　早上七点","七分钟还剩六分四十秒",[
+ past?"去年她说想试一次，手里拿满东西的时候有人迎出来。你答应下次她来，一定跑得比倩云快。":"去年宁欣说你想得美，提笔把那句话记在了日历背面。",
+ "悠米送你的小闹钟，第二声和第一声隔了七分钟。去年的免催券被她复印一张贴在背后。",
+ y?"门外的脚步拐进客房。“先别动，袜口卷进去了。”你低头看看自己脚踝那一圈歪线。她今天先去帮尼克穿衣了。":"第二遍铃声刚落，悠米在门口问，“少爷，机器和我，您想留哪个？”你还没想好，她又说，“机器不会给您煎蛋。”",
+ "手机亮了。宁欣发来一句，“我在院门外。今天买的东西有点多。”"],["先跑到车边接她","给她回个“门开着”，先去厨房"]);
+ const lunch=scene("今年　·　中午","她手里那把小木勺",[
+ call?"你走到厨房时，倩云刚刚从院子里回来，左右手各一大袋。宁欣落在后面，自己搬着蛋糕。":"宁欣看见你，突然加快了脚步。“你要是再晚一秒我就得用膝盖来接它了。”她空出手，把被你戴歪的锡纸冠扶了一下。",
+ h?"千花把陶鸭交给你。她空着手跑回来，擦着你肩膀过去，响亮地亲了尼克一下。你还把左边的脸偏着。":"千花放好陶鸭，回头亲了一下你的脸。“哥，生日快乐！”她跑了两步又喊，“别拿掉底下那一块钱！”",
+ c?"倩云吹了两下那块豆腐，你习惯性停了话。她的筷子却从眼前过去，落在尼克唇边。他低头就吃。你手里还攥着她磨了两晚的木勺。":"倩云往新勺子上放了一颗鱼丸。你退半步，她端着小碟跟半步。“我数三声。错过这口，剩下的全按我的口味放辣了。”"],["问她这把勺子为什么偏偏缺一块","把第一口菜夹给她，等她吃完"],y?"厨房里，悠米重新开了一次冰箱。米只煮了一人份。她给食堂打了个电话，问今天那份炖饭里有没有香菇。":"悠米听见楼下起哄，把煎糊的那只蛋轻轻扣到底下。她想趁热自己吃。");
+ const mark=s.filter(Boolean).length;
+ const candles=scene("今年　·　关灯前","她把右边留给谁",[
+ lunch?"“等一下，我还没说好不好吃。”她低头，认认真真把那一口咽下去。“好吃。现在可以拍照了。”":"“照你的手磨的。”倩云握一下你的手，比了比你握笔起茧的地方。“正好吧？”",
+ n?"宁欣把银夹捂在掌心好久才递给你。“去年那张别弄丢。”右边是两张通兑券。你提的新片，她说上周已经看过了。":"宁欣把你们去年看电影的丑照片夹进左边。右边空着。“来吧，今天我抢过道，剩下那个归你。”你们挑好下一周的场次，还没付款。",
+ "右边卡簧有点松。她拿蓝线绕了三圈。你说有点扎，她记下了。灯要关了。"],["跟去年一样，闭上眼数到四","把椅子往外挪，先招呼她们坐到身边"],n?"上个周末，宁欣看完字幕，朝身边的人侧过脸。“今天过得不错。”尼克说，“我也是。”":"宁欣按住卖票页面。上次你晚了半分钟没抢到的那一排，她这次提前一天就盯着了。");
+ const light=candles?(mark===4?"她们挪过来陪你。千花跟你商量，“拍完我们把那段回放看完好不好？我刚好摔了个特别好笑的。”":"你往旁边让，她们真往旁边挤。那碟柚子又翻了。你拼命想把它接住，腾不出手许愿。"):mark===4?"椅脚响了。你笑着多等了十三秒。“都在吧？”门口传来悠米的声音。“在呢，少爷。我去叫她们。”这次是真得有人去叫。":mark===0?"四声“不在”。今年灯没坏，千花硬按着开关不肯松。你伸手碰到了四个人的手。":(h?"千花说“先别开灯”，跑出去跟男友讲完一句晚安。":c?"倩云起身接了一通电话。":n?"宁欣出去拿她答应给人带的两张票。":"悠米先去门口问客房明早几点用车。")+"剩下的人笑着说了“不在”。等人回来，她问“刚才数到哪儿了？”";
+ branch=scene("两天后　·　午休","两个邀约",[
+ light,
+ "陈雅琳把两张空座的照片推到你面前。“子墨，今晚最后一场，我只约了你。”她第一次没叫你白少。",
+ "程潇在隔壁拍趣味海报。她愿意给你挑她最丑的样片，交换条件是把妹妹那只写着“副经理白”的鸭子拿去跟她的成品鸭一起上镜。千花同意借，叮嘱你记得带回来。两场同时开始。"],["带上银夹去看电影","带陶鸭去拍海报","两场都不去，回家翻出去年的日历"],"林倩倩先前听你夸过那个票夹。她跟雅琳说，“你带他去看电影，他能把自己打扮得像个好未婚夫。”尼克给了雅琳两张真票。她也确实很想听影片最后的换气。");
+ let line="",reply="",extra="",hurt=false;
+ if(branch===0){
+   const say=scene("傍晚　·　回消息","她问你晚上在哪里",["宁欣发来一句，“我借到了钳子，今晚修票夹吗？”","你要是晚点才回来，她可以明天修。"],["说要和雅琳去看电影，约明天修","说今晚一直在家，明天再修"]);
+   const kiss=scene("散场后　·　照相亭","第三格以前",[
+   say?"“那早点睡。”她回了个小小的月亮。":"“听说片尾很好听。你们慢慢看。”",
+   "你听出了雅琳最在意的那处换气。她一口柠檬冰酸得说不出话，偏要骗你也尝一口。她说今晚有三回转头，三回你都在看她。",
+   "她把蓝线从手指上解下来，替你举着银夹拍合照。你们约好各留一条。第三格前，她往旁边让开一点，“说好了，想亲我得先问。”"],["笑着举票根，拍完各自回去","问她愿不愿意。她说愿意，你们接了吻"]);
+   truth=kiss?"越界":say?"撒谎":"同行";
+   const hand=scene("次日　·　餐桌","右边的卡簧",[
+   kiss?"第三格拍到了那个吻，雅琳的手里还有宁欣缠过蓝线的票夹。你把自己的那一条夹在里面。":"第三格是雅琳替你扶着银夹。你们各自拿票根挡住了半张脸。你把自己那条夹在里面。",
+   "宁欣拿来一把很小的钳子。“给我吧。早点弄好了不划手。”"],["翻开票夹，把原条和昨晚的事都说清楚","先取出相片收好，只把夹子交给她","把票夹连着自己的相片一起递过去"]);
+   where=hand===1?"保留":"出示";
+   hurt=hand!==1&&!!(kiss||say);
+   line=hand===1?"她绕完最后一圈线。“好了，试试看。”她没有见过那张照片。你把银夹放进另一只口袋。":kiss?"她看了两遍第三格。“她是不是让这根线划了一下？”你说没有。她看着那把小钳子。“我给你做它的时候，一晚上都在想你。你亲她的时候，没想起我吗？”":say?"“你们拿票根挡脸的样子还挺像。”她对了对时间。“这会儿，你跟我说你在家。”":"她把夹子转过来。“你看，我说这个会划到人吧。”你帮她扶住，两个人一次就修好了。";
+   reply=hurt?(kiss?"她把修好的东西推还给你。“它没坏。别再送过来了。”":"她收了钳子。“下次你说在家，我大概会多问一遍。”"):hand===1&&!!(kiss||say)?"这几天她没再问起。你一听到她开缝纫盒的声音，手就往放票夹的口袋上按。":"你把两张票往右边一放。这回，一张也没滑下来。";
+   extra=hand===1?"雅琳把自己的那条收进钱包。她没得到把照片拿给别人看的许可。":"雅琳自己留了那张酸得皱起脸的照片。没有人去找她要另一条。";
+ }else if(branch===1){
+   const duck=scene("撤场前　·　摄影棚","想换一只新的吗",["程潇让你挑了半小时丑照。拍到后来她笑得眼泪都出来了。最后一张你们两人都挺好看。","两只鸭子一左一右。她指指成品，“你要喜欢这只就拿它换。剩下那只一会儿砸了做拼画。你决定。”"],["把妹妹的鸭子亲手捧回家","只让他们砸成品，请程潇替我装好手作","挑那只漂亮的，明确同意砸掉手作"]);
+   truth=["守住","错交","同意砸毁"][duck];where=duck?"拼画":"电视柜";
+   if(duck===0){line="“拍我吧，别砸它。”你把盒子抱回来。千花一进家门就往电视柜看。她以为你没发现，绕回来又看了一遍。";reply="后来你发现下面多了张小纸条。“副经理白，试用通过。”";extra="程潇收回成品。她给你留了一张笑得最难看的照片。"}
+   else{
+    const ask=scene("次日　·　撤展","她伸开一只手",["那只手里躺着一片瓷。上头只剩个“副”字。","“哥，你嫌它不好看，你可以还给我呀。”她撑着箱子弯下去。“帮我找找。还有一块歪歪扭扭写了个白。”"],["陪她找，再把交接的话当面核一遍","说我再买一只，先走了"],duck===1?"程潇明知他说的是成品，仍交出了真鸭。舞美同学听见了白的原话。":"程潇把留下的成品装进盒子。她没想到白子墨会亲口说出那句不要了。");
+    where=ask?"未核":"核过";hurt=!!ask||duck===2;
+    line=ask?"她没有给你发同款链接。你买回来的那只，脚底下印着一个漂亮的商标。":duck===1?"舞美同学证实你交代过要保住原件。千花去找程潇撤掉成片，又追着你跑了半层楼。“哥，对不起。我想跟你一块儿把它拼回来。”":"你承认自己说过那句不要了。她把两片摆在一起，中间还缺两个字。“哥，你觉得我做这个很快吗？”";
+    reply=ask?"她后来不再把私人物品借给你带走。那天交接的事，你们还没说清楚。":duck===1?"你们修了两个晚上。这回她把陶鸭放在自己桌上。程潇来道了歉。":"她让你捡起了那个白字。你们在工房磨了半天，她仍没有把它再送给你。";
+   }
+ }else{
+   const page=scene("当晚　·　抽屉","纸的背面",[
+    past?"去年宁欣写的是，“下次到车边来接我一下。”":"你的原话写在纸上。“明年还这样。我一伸手，你们就知道我要什么。”下面还有一行小字，“我也想有一次。”",
+    call?"你想起前天她一个人捧着蛋糕跨过门槛。":"你想起前天她一见你迎上去，就加快了脚步。"],["打给宁欣，问她当时在等什么","把纸折好，先去找倩云"]);
+   truth=page?"厨房":"车边";where="抽屉";
+   line=page?"倩云在厨房煮汤。她挪出一点地方，“洗过手没有？来帮我尝尝。”":call?"宁欣说，“前天我快抱不住那个蛋糕时，真想了下去年那张纸。”":"宁欣说，“你跑出来迎我的时候，我还挺想把纸找出来给你打个勾的。”";
+   reply=page?(c?"她问你哪一碗接近上次尼克喜欢的那种。你又尝了一口才说，今天我也想在这儿吃。她给你拿了碗。":"你们两个人把锅底都刮干净了。她说下回不许告诉别人这道是你做的，怕人来抢。"):"她让你把日历收好。背面还有半页空着。";
+ }
+ const answer=scene("七天后　·　早饭",branch===0?"她先看的是那根蓝线":branch===1?"两片之间":"她也想有一次",[line,reply,
+ mark===0?"你一伸手，四个人一齐问你要什么。千花先笑了。“去年你许的愿，有完没完啦？”":"尼克把椅子往后挪了挪。"+[n?"宁欣拿起车钥匙。":"",h?"千花撑住了椅背。":"",c?"倩云停下了勺子。":"",y?"悠米探出头来。":""].join("")+"“你要走啦？”他摆摆手。“拿双筷子。”",
+ "你也把椅子往后挪了一点。"],["站起来，慢慢往门口走","开口说，“今天也问问我吧。”","先问她们，今天谁想让我去接"],extra);
+ result=["晚饭煮几杯米","刚才还说有的","去车边等"][answer];
+ const memory=y?"“少爷，您中午别买那份炖饭。里头有香菇。”她连这个都记得。":"悠米把那只给你煎得正好的蛋端过来。“今天您还没问我要第二个呢。”";
+ const tail=answer===0?[mark?"你走到门口才听见她叫你。“少爷，您今天回来吃晚饭吗？我得知道煮几杯米。”":"还没到门口，悠米就问你晚上回来吃饭吗。",memory,mark?"最近忙。忙过这一阵，她们很快还会跟以前一样。你在心里又过了一遍这句话。":"原来真的有人记得。你把椅子拉开，又坐回去。"]:answer===1?[hurt?"悠米先停下来。“少爷，您今天去哪儿？”":"宁欣放下杯子。“那你今天去哪儿？”","你说没事。她没走。“刚刚还说有的。”","你把椅子拉回来。你有一点时间，可以想想怎么说。"]:[n||hurt?"宁欣说今晚有约。倩云举起手来，“能帮我拎一袋米吗？”":"宁欣伸出两根指头。“两个袋子，五点。你可不能让倩云抢了先。”","这次你把车停得很直。来的人两只手都提满了东西。你解开安全带，先推开了门。"];
+ scene("七天后　·　尾声",result,tail,[]);
+ }catch(b){if(!b||!b.place)throw b;current=b}
+ if(i!==moves.length)throw Error("结尾后还有动作");
+ return {log,current,branch,truth,where,result};
+}
+const el=id=>document.getElementById(id),key='jiangcheng.birthday14.v1';
+let path=[];
+const fs=[0,1,2,3].map(i=>el("f"+i)),flags=()=>fs.map(f=>!!f.checked);
+for(const f of fs)f.onchange=()=>draw(false);
+for(const h of [15,15,15,15]){const i=document.createElement("i");i.style.setProperty("--len",h+"px");el("wave").append(i)}
+function para(p,t){const e=document.createElement("p");e.textContent=t;p.append(e)}
+function draw(focus=true){
+const s=flags(),d=play(path,s), v=d.current;
+el("state").textContent=s.every(Boolean)?"四人都已改变":s.some(Boolean)?["宁欣","千花","倩云","悠米"].filter((_,i)=>s[i]).join("、")+"已有变化":"都还照旧";
+el("settings").disabled=path.length>0;if(path.length)el("preset").open=false;
+el("progress").textContent="已选 "+path.length+" 次";
+el("outside").hidden=!(el("other").checked&&v.away);el("outside").textContent=el("outside").hidden?"":"〔场外〕"+v.away;
+el("where").textContent=v.place;el("index").textContent=v.options.length?"幕 "+String(path.length+1).padStart(2,"0"):"完";
+el("title").textContent=v.title;el("story").replaceChildren();el("options").replaceChildren();
+for(const line of v.lines)para(el("story"),line);
+v.options.forEach((label,k)=>{const b=document.createElement("button");b.dataset.no="0"+(k+1);b.textContent=label;b.onclick=()=>{path.push(k);draw()};el("options").append(b)});
+el("history").textContent=d.log.map(m=>m.place+"　"+m.title+(m.answer?"\n　"+m.answer:"")).join("\n\n");
+el("notice").textContent="";el("prev").disabled=!path.length;el("reset").disabled=!path.length;
+if(focus){el("title").focus({preventScroll:true});window.scrollTo(0,0)}
+}
+el("other").onchange=()=>draw(false);
+el("prev").onclick=()=>{path.pop();draw()};el("reset").onclick=()=>{path=[];draw()};
+function storage(op){try{
+if(op==="save"){localStorage.setItem(key,JSON.stringify({path,flags:flags()}));el("notice").textContent="已保存本页进度。"}
+if(op==="clear"){localStorage.removeItem(key);el("notice").textContent="已删除此页保存的进度。"}
+if(op==="restore"){
+const data=JSON.parse(localStorage.getItem(key)||"null");
+if(data===null){el("notice").textContent="没有已保存的进度。";return}
+if(!Array.isArray(data.path)||data.path.length>10)throw Error();play(data.path,data.flags);fs.forEach((f,i)=>f.checked=data.flags[i]);path=data.path;draw();el("notice").textContent="已恢复。"}
+}catch{el("notice").textContent="浏览器未允许本地存储，或进度无效。当前选择仍保留。"}}
+for(const o of ["save","clear","restore"])el(o).onclick=()=>storage(o);draw(false);
+</script></html>
