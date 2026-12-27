@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>续档工作台 · 江城大学</title>
+<style>
+:root{color-scheme:light;--ink:#212f38;--dim:#425e66;--m:#205753;--rule:#d2dcd5;--paper:#fbfaf5}*{box-sizing:border-box}body{margin:0;background:#ecefe9;color:var(--ink);font:16px/1.65 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}main{max-width:940px;margin:auto;padding:24px clamp(12px,4vw,38px) 80px}header,.tools,.pair{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;color:var(--m);font-size:.87rem;letter-spacing:.12em}h1,h2{font-family:"Songti SC",serif;line-height:1.35;margin:12px 0}h1{font-size:clamp(26px,5vw,40px)}h2{font-size:1.26rem}section,details{padding:16px clamp(13px,3vw,24px);background:var(--paper);border:1px solid var(--rule);border-radius:14px;margin-top:14px}summary{cursor:pointer;font-weight:650;color:var(--m);padding:5px 0}section:first-of-type{border-top:4px solid var(--m)}label{display:block;min-width:0;flex:1 1 170px;margin:7px 0;color:var(--dim);font-size:.88rem}input,textarea,button,select{font:inherit;font-size:16px;color:var(--ink);border-radius:8px;padding:10px;border:1px solid #aebfb9;min-height:44px;background:white}input,textarea,select{display:block;width:100%;min-width:0;margin-top:3px}input[type=checkbox]{display:inline;width:20px;height:20px;min-height:0;vertical-align:middle}textarea{resize:vertical}button{cursor:pointer;background:var(--m);color:white;padding-inline:16px}button.alt{background:transparent;color:var(--m)}button:disabled{opacity:.48;cursor:default}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3eb;margin:12px 0;padding:14px;border-radius:8px;font:1rem/1.7 system-ui}p,small{color:var(--dim)}small{display:block}p{margin:8px 0}.tools{margin-top:12px}.danger{color:#873d31}#msg{position:sticky;top:0;background:#193f40;color:#fff;border-radius:9px;line-height:1.45;padding:12px 14px;overflow-wrap:anywhere;z-index:1}#msg.bad{background:#8a3c35}.tag{color:var(--m);font-weight:bold;letter-spacing:.05em}.private{border-color:#d4b796}hr{border:0;border-top:1px solid var(--rule);margin:16px 0}input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #be984f;outline-offset:2px}#pub{background:#fbfdf9;color:#18392e}button[hidden]{display:none}
+</style></head><body><main>
+<header><span>江城大学　/　17G</span><span>离线 · 无联网</span></header>
+<h1>从哪一幕接着玩</h1><p>把上次最后一句留在原处。手工记账，独立于聊天。起始为第四晚示例，可在当前断点改为自己的场景。</p>
+<div id="msg" role="status" aria-live="polite"></div>
+<section><div class="tag" id="when"></div><h2>白子墨的公开续档</h2>
+<textarea id="pub" readonly rows="8" aria-label="公开接档文本"></textarea>
+<div class="tools"><button id="copy">复制公开续档</button><button class="alt" id="undo">撤销一步</button><button class="alt" id="redo">重做</button><button class="alt" id="lens">切换视角偏好</button></div><small>只收录你明确写给白的文字，复制前核对。切视角不会导出读者记录。浏览器禁用剪贴板时会选中文本。</small></section>
+<details open><summary>01　场景与时钟</summary>
+<div class="pair"><label>第几天<input id="day" type="number" min="1" max="5000"></label><label>同一基准时区<input id="hour" type="time"></label></div>
+<div class="tools"><button id="advance">推进至所填时刻</button><button id="resetTime" class="alt">填回当前时刻</button></div>
+<small>先推进再更新现场。待决定的事项请先登记期限，工具会在越过前拦下。留在原处不需操作。</small>
+<div class="pair"><label>公开地点<input id="place"></label><label>白能确认的在场人<input id="face"></label></div>
+<label>上句与还没做的选择<textarea rows="2" id="line"></textarea></label><label>白已知的状态，沿旧档保留<input id="status"></label>
+<div class="tools"><button id="scene">更新现场</button><button class="alt" id="new">用表中时地新开独立档</button></div>
+<small>新开会重置这页的历史，请先导出旧分支。若从第一天起步，先改上面的时刻、地点与在场者。</small></details>
+<details><summary>02　一个人实际听见了什么</summary>
+<div class="pair"><label>事件编号，自己取唯一短名<input id="fid" placeholder="例如 返04-朋友介绍"></label><label>只写给这个人<select id="actor"></select></label><label>消息层次<select id="type"></select></label></div>
+<label>实际内容<textarea id="fact" rows="2"></textarea></label><label>接收者知道的来源<input id="from" placeholder="例如 俊南当面说。不要填幕后真相"></label><label>上游编号，可空<input id="parent"></label>
+<div class="tools"><button id="note">记给此人</button><button id="bg" class="alt">记普通场外 · 仅导演</button></div><small>场外默认按05、12、18、23时分段，同夜跨零点共用两次额度。正式硬日程用下一栏。上游编号只为核对，不自动复制任何内容。</small>
+<hr><label>查看某人单独登记的文字，含剧透<select id="who"></select></label><pre id="personal"></pre></details>
+<details class="private"><summary>03　约定、必须停下的选择与硬日程 · 导演</summary>
+<p>用最晚出发时间作待选择期限。事件本身另设硬日程，到了再处理。不同人物的私人约定请分别记。</p>
+<div class="pair"><label>唯一编号<input id="tid"></label><label>谁知道<select id="owner"></select></label><label>类型<select id="tk"><option>待选择</option><option>约定</option><option>硬日程</option></select></label></div>
+<div class="pair"><label>到期第几天<input id="due" type="number" min="1"></label><label>到期时刻<input id="dtime" type="time"></label></div>
+<label>当事人知道的事项<input id="job"></label><label>已确认的来源<input id="issuer"></label><button id="plan">登记到期</button>
+<pre id="pending"></pre><label>处理哪件<select id="pick"></select></label>
+<label>结果<select id="outcome"><option>已兑现</option><option>明确取消</option><option>已错过</option></select></label><label>真实结果<input id="effect"></label><label>结果的依据<input id="proof"></label><label><input type="checkbox" id="decided"> 玩家已亲自作出这项选择</label><button id="finish">按实际结果结清</button>
+<small>硬日程按时记世界侧结果。若白不知，登记给仅导演。改约须双方确认，原约明确取消后再记新时间。</small></details>
+<details class="private"><summary>04　幕后账目与开分支 · 含剧透</summary>
+<pre id="ledger"></pre><label>已核实的原始事件编号<input id="original"></label><label>本次结算编号<input id="bid"></label><label>原章与条件<input id="basis"></label><label>你的结论和变动，含不加分的原因<input id="delta"></label><button id="record">核一次账</button>
+<small>工具按原始编号防重。由你核原章和实际行为，不自动加分或改公开状态。多项同时变化写在同一笔。</small>
+<hr><label>新分支名<input id="branch"></label><button class="alt" id="fork">从此处另开分支</button><p>先导出旧档。撤销到冲突前再开分支，会丢弃后面的重做历史。</p></details>
+<details class="private"><summary>04B　人物行程冲突 · 导演</summary>
+<p>记录已锁定的时间段，包含前往该处的车程或步行。候选邀约不占位。跨夜增加结束日。交通请按实际出发地重核。</p>
+<div class="pair"><label>人物<select id="traveller"></select></label><label>完整地点<input id="destination"></label><label>行程编号<input id="sid"></label></div>
+<div class="pair"><label>开始日<input type="number" id="sday" min="1"></label><label>到场时刻<input type="time" id="stime"></label><label>到场前路程，分钟<input id="travel" type="number" min="0" max="1440"></label></div>
+<div class="pair"><label>结束日<input id="eday" type="number" min="1"></label><label>离场时刻<input type="time" id="etime"></label></div>
+<button id="reserve">检查并登记</button><pre id="agenda"></pre>
+<label>取消尚未出发的一段<select id="moving"></select></label><button class="alt" id="cancelSlot">取消预排</button>
+<small>取消不会代发改约通知。行程只核时间是否够用，不证明到场。实际出席仍需登记，截止另填到期事项。需要提前离场时请撤回原预排并按真实时长重填。</small></details>
+<details class="private"><summary>05　按需取一幕 · 导演索引</summary><label>十四日或全年窗口<select id="route"></select></label><pre id="lookup"></pre><small>不改变时钟。标签只查资料。未发生的内容不能带进白的公开续档。</small></details>
+<details class="private"><summary>06　甜心竞选核票 · 04D 示例专用</summary>
+<div class="pair"><label>活动日 1至7<input type="number" id="vd" value="7"></label><label>已公示到第几日，未发填0<input type="number" id="vp" value="6"></label></div>
+<div class="pair"><label>白的实际有效票<select id="vc"><option value="-1">未计入</option><option value="0">程潇</option><option value="1">白千花</option><option value="2">楚娇薰</option></select></label><label>本人投票日<input id="vt" type="number" value="7"></label></div><button id="vote">只核算已公示部分</button><pre id="tally"></pre><small>独立校验器，不替白投票，不改故事进度。正式使用自定票表时跳过此栏。</small></details>
+<details class="private"><summary>07　导出与恢复完整分支 · 含剧透</summary><p class="danger">含私人记录，不要粘到玩家聊天。关闭页签前导出并自行保管。仅保存已登记的动作，未提交的输入和重做历史不会保存。</p>
+<div class="tools"><button id="dump">导出当前分支</button><button id="copySecret" class="alt">复制下方完整档</button></div><label>导演存档<textarea id="bundle" rows="5"></textarea></label><button id="restore" class="alt">校验并恢复下方存档</button></details>
+</main><script>
+"use strict";
+const WHITE="白子墨",PEOPLE=[WHITE,"张宁欣","白千花","蔡倩云","夏悠米","尼克","唐沫兮","程潇","林倩倩","萧雪","温婉瑜","宫梦莹","陈雅琳","楚娇薰","陈俊南","吴世凡","白正霆","苏玫","读者","仅导演"];
+const TYPES=["亲见","被告知","听说","推测","读过","亲口更正","幕后","已兑现","明确取消","已错过"];
+function need(ok,msg){if(!ok)throw Error(msg)}
+function txt(s,max=400){need(typeof s==="string"&&s.trim()&&s.length<=max,"有一项空着或过长");return s.trim()}
+function field(s,max=400){return txt(s,max).replace(/[\r\n\t]+/g," ")}
+function num(x,min,max){need(Number.isInteger(x)&&x>=min&&x<=max,"数字不在允许范围");return x}
+function instant(day,time){
+ num(day,1,5000);need(typeof time==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(time),"请填24小时制的有效时刻");
+ return (day-1)*1440+Number(time.slice(0,2))*60+Number(time.slice(-2))
+}
+function clock(at){return "第"+(1+Math.floor(at/1440))+"天 "+String(Math.floor(at/60)%24).padStart(2,"0")+":"+String(at%60).padStart(2,"0")}
+function seg(at){
+ const h=Math.floor(at%1440/60),d=Math.floor(at/1440);
+ return h<5||h>=23?(h<5?d-1:d)+"夜深":d+(h<12?"上午":h<18?"下午":"晚上")
+}
+
+function rebuild(history){
+ need(Array.isArray(history)&&history.length<=5000,"存档为空或超限");
+ let s=null,used=new Set();
+ for(const op of history){
+  need(op&&typeof op==="object","记录缺失");
+  if(op.kind==="base"){
+   need(!s,"同一记录中不能混入另一份起点");
+   s={branch:field(op.branch,48),time:instant(op.day,op.time),notes:[],tasks:[],spends:[],settled:[],slots:[],counts:{},scene:{},view:"只跟白"};
+  }else need(s,"先建立断点");
+  if(op.kind==="base"||op.kind==="scene"){
+   const face=field(op.face,200),place=field(op.place,100),line=field(op.line),status=field(op.status,330);
+   s.scene={face,place,line,status,when:s.time};continue
+  }
+  if(op.kind==="fork"){
+   const b=field(op.branch,48);need(b!==s.branch,"请输入不同的分支名");s.branch=b;continue
+  }
+  if(op.kind==="view"){need(["只跟白","群像连载"].includes(op.view),"视角无效");s.view=op.view;continue}
+  if(op.kind==="slot"){
+   const id=field(op.id,90),who=op.who,place=field(op.place,100),start=instant(op.day,op.time),end=instant(op.endDay,op.endTime),travel=num(op.travel,0,1440),depart=start-travel;
+   need(!used.has(id),"此行程编号已用过");need(PEOPLE.slice(0,-2).includes(who),"请选择实际人物");
+   need(start<end&&depart>=0,"开始、结束或通勤时长不合，跨午夜请增加结束日");
+   const prev=s.slots.find(v=>!v.off&&v.who===who&&v.depart<end&&depart<v.end);
+   need(!prev,"行程或通勤重叠。先核对本人上一场，不把同一人排在两地");
+   used.add(id);s.slots.push({id,who,place,depart,start,end,off:false});continue
+  }
+  if(op.kind==="cancelSlot"){
+   const v=s.slots.find(x=>x.id===op.id&&!x.off);need(v&&s.time<v.depart,"仅能取消还没开始通勤的预排。动身后须保留实际走过的部分");
+   v.off=true;continue
+  }
+  if(op.kind==="advance"){
+   const t=instant(op.day,op.time);need(t>=s.time,"退回请用撤销或恢复分支");
+   const block=s.tasks.filter(x=>!x.closed&&x.at<t).sort((a,b)=>a.at-b.at)[0];
+   if(block)need(false,"先在 "+clock(block.at)+" 处理「"+block.note+"」，只推进到该时刻再核结果");
+   s.time=t;continue
+  }
+  if(op.kind==="fact"||op.kind==="bg"||op.kind==="debt"||op.kind==="book"){
+   let id=field(op.id,90);need(!used.has(id),"这个事件编号已用过。换说法不算新事件");used.add(id);s.spends.push(id);
+   const tip=field(op.note),source=field(op.source,170);
+   if(op.kind==="book"){
+    const root=field(op.root,90);need(s.notes.some(x=>x.id===root&&!x.parent&&["亲见","已兑现","幕后"].includes(x.type)),"先登记经核实的原始事件，转述和副本不能另作原件结算");
+    need(!s.settled.some(x=>x.root===root),"同一原始事件已核账");
+    s.settled.push({root,id,source,tip,when:s.time});continue
+   }
+   need(PEOPLE.includes(op.who),"听者不在名单内");
+   const who=op.who;
+   if(op.kind==="debt"){
+    need(["待选择","约定","硬日程"].includes(op.type),"事项类型不明");const at=instant(op.day,op.time);
+    need(at>=s.time,"不能把过去的截止补成未来任务");
+    s.tasks.push({id,at,who,type:op.type,note:tip,source,closed:false});continue
+   }
+   need(TYPES.slice(0,7).includes(op.type),"消息层次无效");
+   need(op.type!=="幕后"||who==="仅导演","幕后只放在导演页");
+   if(op.kind==="bg"){
+    need(who==="仅导演","场外登记先归导演，另有来源才告知个人");
+    const k=seg(s.time);need((s.counts[k]||0)<2,"同一时段普通场外已满两件");s.counts[k]=(s.counts[k]||0)+1
+   }
+   const parent=op.root?field(op.root,90):"";
+   if(parent){
+    const v=s.notes.find(x=>x.id===parent);
+    need(v,"找不到上游记录");
+    need(!["推测","听说"].includes(v.type)||!["幕后"].includes(op.type),"未核实的传闻不能作幕后实况");
+    need(v.who!=="读者"||who==="读者","旁观不能作为人物消息来源");
+    need(v.who!=="仅导演"||who==="仅导演"||who==="读者","导演事实不可直接转为在场证词。请登记实际感知部分");
+    need(!["推测","听说"].includes(v.type)||!["亲见","读过"].includes(op.type),"传闻不能改作目击。查证后另立有独立来源的记录");
+   }
+   s.notes.push({id,who,note:tip,type:op.type,source,parent,when:s.time});continue
+  }
+  if(op.kind==="close"){
+   const t=s.tasks.find(x=>x.id===op.id);need(t&&!t.closed,"待办不存在或已处理");
+   need(["已兑现","明确取消","已错过"].includes(op.type),"未指明结果");
+   if(op.type==="已错过")need(s.time>=t.at,"还没到截止");
+   if(t.type==="硬日程")need(op.type==="已兑现"&&t.at===s.time,"固定日程到点才记世界侧已发生，白没去另记");
+   if(t.type==="待选择"&&op.type==="已兑现")need(op.confirmed===true,"不能代白确认选择");
+   const src=field(op.source,170),note=field(op.note);t.closed=true;
+   s.notes.push({id:t.id,who:t.who,type:op.type,when:s.time,source:src,note,parent:""});continue
+  }
+  throw Error("未知记录类型")
+ }
+ need(s,"缺少起点");return s
+}
+function report(s,who=WHITE){
+ need(PEOPLE.includes(who),"对象未知");
+ let personal=s.notes.filter(n=>n.who===who),jobs=s.tasks.filter(n=>!n.closed&&n.who===who).sort((x,y)=>x.at-y.at);
+ let L=who===WHITE?["〔本线公开断点〕"+clock(s.time)+" · "+s.view,"最近现场 "+clock(s.scene.when)+" "+s.scene.place+"｜在场 "+s.scene.face,"停在 "+s.scene.line,"白已知 "+s.scene.status]:["〔作者核对 · "+who+"〕"+clock(s.time)+"，仅列单独登记给此人的记录。"];
+ if(who===WHITE&&s.time!==s.scene.when)L.push("现场早于当前时刻。只从明确的后续重定位，不默认原班人仍在。");
+ for(const x of jobs)L.push(clock(x.at)+" "+x.type+"｜"+x.note+"（"+x.source+"）");
+ for(const n of personal)L.push(clock(n.when)+" "+n.type+"｜"+n.note+"（"+n.source+"）");
+ if(who===WHITE)L.push("承接已完成动作之后，不重演，不从未给出的经历补数或替我选择。");
+ return L.join("\n")
+}
+function save(history){rebuild(history);return JSON.stringify({edition:"jiangcheng-17-v1",history})}
+function read(raw){let d=JSON.parse(raw);need(d&&d.edition==="jiangcheng-17-v1","版本不匹配");rebuild(d.history);return d.history}
+const votes=[[412,386,61],[771,803,119],[1246,1207,182],[1580,1572,253],[1912,1984,312],[2328,2416,366],[2816,2816,431]];
+function ballot(day,lastPublished,pick,castDay){
+ num(day,1,7);num(lastPublished,0,day);num(pick,-1,2);if(pick>=0)num(castDay,1,day);
+ if(lastPublished===0)return "尚无已发布榜";
+ const q=votes[lastPublished-1].slice();if(pick>=0&&castDay<=lastPublished)q[pick]++;
+ return "D"+lastPublished+" 程潇 "+q[0]+" / 白千花 "+q[1]+" / 楚娇薰 "+q[2]+" · 合计 "+q.reduce((x,y)=>x+y,0)+(lastPublished<7?" · 阶段榜":q[0]===q[1]?" · 前二平票，依04D加演":q[0]>q[1]?" · 程潇胜一票":" · 千花胜一票")
+}
+function access(a){return "仅供导演，按本人接触核实。\n"+a.slice(0,4).join(" · ")+"\n"+a[5]+"。\n"+a[6]+"。"}
+function dayText(a){return "仅供导演，按当天日程核实。\n"+a[0]+" · "+a[5]+"\n"+["上午","午后","晚上","深夜"].map((t,i)=>t+"　"+a[i+1]).join("\n")+"\n停点　"+a[6]+"\n缺席　"+a[7]+"\n注意　"+a[8]}
+
+const tables={"days": [["借我一下人", "白家玄关，新住客的行李已经进客房。谁先出门由当事人定", "午休落在首个空隙。温婉瑜借人审片，唐沫兮带错路的家长折返", "倩云找地方坐下吃扁掉的酥饼，白可回家核晚饭人数", "门牌改了没有只看真实回执，不补家长致谢", "F01–02／G01–02", "先给剪刀还是先问要借多久？", "帮写牌才有人认字，帮领路才有人认人。缺席可看服务台已发图说", "搬入与办入住不能重放，学姐受信任不公开权力"], ["借一次陌生人", "千花忙着找出门用的发圈，客房称呼按§164已演进度取", "表演赛散场，宫梦莹请最后一排配合两拍", "吴世凡想补掌声。摄影交件与本人约会冲突才问先去哪", "队内署名版若未获准就只留在收件人处", "F03／G03", "你是看懂了才拍，还是给熟人面子？", "她自己跑上看台改高度。白没接约定便没有十次回应", "尼克没受托不交片，球队集锦与编舞原条两份"], ["笑声卖几次", "音乐楼，陈雅琳争取第二条广告使用费，手里推着箱子", "§180试玩旧鞋原场优先。白不在就按实际鞋主和去向，不给白添物品", "她按原请假单出发，白和倩云回程各有下一站", "旧访谈停在萧雪手捧纸碗的封面，点开才有回答", "F04–05／G04–05", "听听哪版晚半拍，还是赶下一件事？", "没听歌仍可在交流会见到她。没看片尾不能在重逢时接梗", "§169口头邀约与答复分开，未到周三不结两份邀约"], ["第三首谁唱", "俊南只在实际休息时确认晚饭，工作不是上课", "先问包厢时间、路程与当天旧约，留出拒绝的余地", "地面店由俊南介绍倩倩。若刚说完介绍就从两袋炒粉与握手的空隙接", "唱过才追那一声，离店确认回程，未收到消息就安静到家", "F06／G06／§182", "手上还提着两袋炒粉，先腾哪只手？", "自由档提前说不来，二人照唱。以后真见再介绍，不记这晚试探", "已见不再握手初见，不联通校园、账号、地下；试玩本幕不涨绿帽值"], ["等别人插话", "有真实排练单才知道借室何时到期", "第五节课后公开彩排，程潇清场，楚娇薰拿署名稿追出门", "千花能留下试录也能先走。没发生球馆应援先留纸条", "陈雅琳按已成行班次返城，回程延误则改交流会出席", "F07–08／G07–08", "陪她站在门口，还是先帮她试头像框？", "白晚到只能接走廊一拍，小薰自己交稿。非教学日改机房分流，首彩排留原课后", "认识小薰已有前史，竞选未开始，尼克此时只是合作摄影师"], ["多出来的那一排", "若要参会先留交通，宁欣在提问纸上写下分母", "创业交流会，雅琳翻名签，店长问九块九是否真能引人来", "白若真核过隔板后排，宁欣让他自己划掉那一行", "工作组只公开核准分工，合照不宣布恋爱", "F09／06 Y03", "要去问后排，还是先听她如何承认看漏？", "缺席只能看报道分工，已在第五天演过就接校对简介", "第五至七天只演一遍，同行、同组、正式恋爱分开"], ["谁肯剪两秒", "苏玫电话问旧合照少了谁，宁欣不主动外放别人就听不到两端", "试映前核十六人许可与分轨。补录占用本人时间", "六十秒屏幕，叠声保两头、经同意剪起手，或挂路线图", "散场有人找车，先核是否约过喊名。替补的电话归她自己", "G09／F10", "让掌声提前、剪画面，还是另约展映？", "未到者不替人投决定。未许可只挂图；已还旗不再送、没见苏玫不发名片", "片子里放什么与谁知道决定过程分开"], ["第三排空椅", "只有同意试映或原邀请才需答复，先尊重已定课", "H01字幕试坐。若正好是首个工作日，I01预告争议合为一场", "小薰先核片长，六秒版与一分钟版相互对照", "真漏字有承诺改版才追时限，若只是误会还她一句澄清", "H01／I01", "有人看不清，愿不愿把正中间让给她？", "空椅给下一个人。白未承诺就没失约，晚来可问缺几个字", "F10没放动画不能凭空造侵权。首个工作日以真实校历为准"], ["借来的五分钟", "倩云约交练习室钥匙，没约白就不替他选路", "值班人核空房，学姐不拿下一班的时间还人情", "唐沫兮给倩云留出吃饭的时间，白可以自己接下调房", "改表后只通知受影响者。白接手才有人来找他", "H02／G02回声", "愿意替她问空场吗，后面一组知道吗？", "当班人自己问。倩云若去吃饭，白能听到的是她亲口讲的趣事", "早已毕业的旧档不照搬学生身份"], ["猫只画半套", "商家真的联系过才有菜单报价，否则拿课堂作业练习", "小薰把价格写在纸巾背面，雅琳说先算印费", "店主预算不够，小薰自己定减量还是退单", "只有她实际发出去的版本能收到答复。试算不产生成交", "H03／§171", "替她核次数、只改一句话，还是让她自己拿主意？", "小薰拿着草稿约印店。后续见成品也不能猜成交价", "若谈过定价，续免费改稿争议，不重教报价"], ["进门前别笑", "梦莹问世凡能不能来帮忙拍试装，他得先问训练结束时间", "照相馆自己扎肩甲，确认门外等信号的人", "门一开她才转身，谁获邀谁能帮拿反光板", "她亲手挑可发的一张。草稿、群聊、撤回分开", "H04／09D", "她喊名字才进门，还是先把手里的道具放下？", "白不在可听世凡讲自己被叫出去，没分享的试装照不补", "吴没有答应不必一定到，合照外的人不看见幕后"], ["最像谁的声音", "查播音间能借到哪一分钟和外放许可", "程潇把两遍开头放在一起，等白说听到哪里笑了", "她是留第一遍还是重录，由她听完反馈决定", "练习录音只归同意的双方，正式广播用另外一版", "H05／G07", "你听的是谁，凭哪一口气？", "白缺席由学妹试听，不能把学妹的猜测塞给白", "两版都是程潇。未出榜不提前演第三名的不甘"], ["两份都没答应", "返校片若真漏署名，今天有改版回执就先问当事人", "查俊南休班与实际来往，能同桌取H06。否则让白自由吃午饭", "Y03实际发生且有简介待校可去H07。二者冲突只去赶得上的一处", "回家先兑现昨天的一件小事。两边皆未成则用17E普通晚饭", "H06／H07伸缩日", "今天真空出来的是哪二十分钟？", "店里两人自己吃，雅琳亲自校对。无人约白就没有失约", "候选空日不保证重逢，不挪五月地下，不把新工作当成确定恋情"], ["晚饭等多久", "一次普通早餐，点名谁真正做过昨天剩下的事", "若已有两次约定且下雨，接I03。否则去美食街看当季菜单", "约好几点就照谁实际能到的时间起锅，准时也给一段完整的好日子", "核下周课程和既有生日，留一件没说完的事，公开存档", "I03／日常C01／17E", "你现在看得见哪家店？", "没通话就让她按自己饭点吃，不为两周结尾制造争吵", "第十四日不自动出榜、开赛、升阶段、触发返校次年午饭"]], "year": [["住家", "首年二月", "定", "一间客房", "47", "§164刚入住，客房行李、同班课表分别定。谁见过本人谁才认识", "缺迎接只能见行李或听介绍。下次接钥匙，不重演进门"], ["返校", "首年二月", "档", "返校第一周", "34", "按返校相对日取17B，前三日照§164、§180，第四晚§182，首彩排对齐第五节", "不在场的幕间仅供读者，见过的一场只演后果"], ["女伴", "开局第5至7天", "候", "Y03交流会", "17", "Y01与班次先核。女伴、来意、项目、正式交往各自有来源。Y04需双方决定", "没去只看公开分工。短恋若成，在千花私定前结束，合作可留"], ["归还", "第四晚后", "候", "泳队老旗", "16", "学姐苏玫有校友回馆理由，宁欣真约接队。见人、名片、读落款各自核实", "B08走缺席。没拿卡不能在抽屉找到；卡不代替入场资格"], ["出榜", "婚约曝光后且公示", "定", "校园网第一张新榜", "14", "公开结果与个人阅读分开。旧榜宁欣第一沫兮第二，苏玫第四倩倩第五。新榜顺序唐、张、程、千花、温、林、宫、陈、蔡、楚", "错过可读往期。§176林降一。榜后仍不联通账号与真人"], ["传话", "试映后或真相识后", "候", "六秒预告与三人饭", "32", "先核预告版、正式署名和谁听见半句。饭约在新榜后三人都愿意时", "没传出去就停在两人间。澄清只更正实际传到的人"], ["首生", "首年3月1日", "定", "宁欣的电影", "40", "若新档已过此日不补约。经过当日时只查当年电影与她的愿望", "过时只问是否还有下一场。不得提前取次年围巾或宴会材料"], ["春场", "首年春空日", "候", "体检与三校赛", "42", "返校固定四晚结束。运动会与日常C02同一场，三校赛另日，体检只按当事人可知范围", "没有出场就走正式结果或自己的项目，不能看到他人的私人记录"], ["竞选", "三至四月，家宴前", "篇", "甜心七个活动日", "37", "先有正式起日。D1至D6只给已公示累计数；D7封票与公布分开。千花和程潇争先，小薰有自己的镜头", "白不在比赛照办。未实际投票就空着，任何人不得代投"], ["封票", "竞选D7", "定", "投票箱最后一小时", "38", "仅04D示例底数按程/花/薰为2816/2816/431，计入白实际一票再排序。底数不公开。已投不能改，未投不补。原线程潇一票险胜，异选按实数平票加演或另胜", "白没看只能事后知名次。名次不证明票主，不得为造输赢偷改选票"], ["关键夜", "落败之后、公开之前", "门", "千花先看见什么", "37", "按§131指定材料、持有人、实际展示与她看到的范围逐项核对。其他影像不顶替", "材料没成立就停在未决原因，异选保留。真实确认与家宴公布分开"], ["家宴", "首年四月", "定", "餐桌上多一把椅子", "6", "核原线前置、谁先私下确认、家人谁确实听见。公开只给现场及收到转达者", "白未到由家人决定说多少。宁欣知道公开关系和产生羡慕分开"], ["心动", "得知公开关系以后", "门", "宁欣第一次羡慕", "47", "本人确知且羡慕那种被恋人认真选中的体验才核§67。婚约仍有约束", "杯子递给谁、赛场握手、一次失望和转述都不能代替"], ["春考", "春季学期", "篇", "期中与复核", "8", "先按已发考试时间，课后对答案不等于成绩，查分与复核另日", "错过小组碰面仍要各交作业，后来才知道分数"], ["联测", "联测到正赛前", "篇", "十二家店", "17", "Y05、Y06先后核。曾帮哪个店、谁拿到表，记录个人贡献", "示例联测分数不带进正赛。没有授权的资料不能传给对手"], ["创业", "春季到集训前", "篇", "六点以前", "41", "另记四个赛周，避开竞选、家宴、五月修学与硬日。调查、清洗、五轮模拟、议价、封卷按06分开", "未赴实调只得队友决定共享的材料。模拟盈亏不充营业现金"], ["决赛", "正式比赛第四周", "篇", "十八点签收", "41", "逐项查口信是否发出、对手何时拿到并用过、真实损失、补件是否赶上。按06B算", "原线失败有原因，守住关键项保留真实胜负。宁欣先问证再归因，输赢不改她阶段"], ["修学", "五月", "篇", "大二两夜三日", "42", "参加与留城分轨。同一人同一时刻在一处，核专业年级和车次", "不参团可做留城实践，不能听到车上私聊。回校展另核署名"], ["开门", "五月起", "门", "地面与地下", "21", "资格、开门时段、领号、寄存和取回各按实况。第四晚只进地面，萧雪旧片不构成真人见面", "无资格走地面，取机再看错过的来电。隔墙只听得到实际声音"], ["三十", "五月关键夜", "门", "第一道心理门槛", "45", "按§§7、79、131核实际关键夜与必要的当晚后续，提前到分只沉淀", "无亲见不能用传闻补。锚点完整再结一次，普通夜晚不跨门"], ["借场", "毕业前空周五", "候", "试播和球馆", "32", "I04–05只用真实邀约、知情和通勤。按三方能否提前同意判能否兼顾", "白让四人同场就取消单独验片，不得另派人重造迟到"], ["交班", "六月", "定", "社团交接与毕业", "46", "唐沫兮、温婉瑜毕业，公开交接人、私下听命和新任职务分开", "毕业后凭校友、受邀工作等实际身份回来，禁沿用学生签字权"], ["伤情", "六月前后，以原档日程为准", "定", "倩云受伤与探视", "6", "受伤、传达、手机保管、到院、能否入内、她何时知道分别记", "白到过但没见到是真跑了一趟。不能让病房内的人隔门知道。只在住院期提示探望"], ["复健", "恢复后实到", "门", "归队最后一问", "6", "§133本人具备复健与阶段3前提，真等过回应。原场尼克不在", "未见先保留问题。关系次序经确认后才稳定改变，不凭陪一次康复判4"], ["暑考", "六月至暑假前", "篇", "期末与补交", "8", "毕业、住院与普通学生考试表分开，按教务是否批复补考", "病假不自动算挂科，别人借笔记不代替考试"], ["双港", "七至八月", "候", "两班船与烟火", "27", "先核留城、集训、康复和船港。旧票、改班通知、托人转达分别记录", "提前四十八分钟到错港仍是真努力。本人没收到新班次，不能先责怪她"], ["集训", "首年暑假", "定", "训练和最后一次认真", "6", "§158三件事按实际兑现，§§100、102陪练与自主选择分开。运动成绩独立", "白没来，宁欣仍能训练或自主拒绝邀约。一起游泳不等于关系改变"], ["泳赛", "暑期正式公布", "篇", "邀请赛成绩", "42", "预赛、决赛、判罚、申诉依10A发布次序，个人感情不代替计时成绩", "未上网者不能引用热评，赛后请客也可单纯庆功"], ["升年", "九月", "定", "换课表", "24", "升年后白、张、蔡、夏大三，千花、程潇、小薰、尼克大二，林、宫、陈大四。旧周表示例停用", "重查各人课程与工作，校外俊南不变同班，校友不返宿舍打卡"], ["文化", "秋季", "篇", "文化祭和庆功", "42", "节目、展位、首次演出与庆功分开。幕后换人要有真实授权和车程", "不去庆功也能看到本人同意发布的谢幕，不补包厢经历"], ["礼物", "生日与特殊节日", "候", "去年送过什么", "39", "4月26日千花、9月12日倩云、11月8日白、12月6日悠米均是候选。先看原档。另核七夕、圣诞、情人节", "礼物购置、转手、损坏、目击、归因各留证。没送过就不制造去年对照"], ["冬考", "次年一月", "篇", "冬考与行前约定", "8", "确认交卷、补考和真实假期，未答复的邀请不能代签", "离校人员按真实行程，不把全校搬去同一座旅馆"], ["婚照", "次年一月档期", "篇", "只当彩排", "48", "W01通告、改约、实际到场、授权拍摄、加拍与选片逐份核实。温婉瑜或程潇按实际邀约择一", "补拍成功保留成果。试片不等于婚礼，不生成订婚宴证据"], ["分团", "次年寒假", "候", "机场与北汐", "10", "核是否另团、机票是否还在、江城出发与日本落地、两人签的第四晚", "只说不跟团不等于说没出城。留城走15G，不能补出境照"], ["午饭", "次年返校休班日", "候", "三个朋友的砂锅", "33", "先查白对俊南说过什么，谁在哪亲见，修轮子夜有无传话。没来源直接J03", "没有目击聊修椅子或吃饭。纠正地名不等于解除真实失约"], ["围巾", "次年二月底", "门", "两人都知道的约定", "6", "先核公开情侣的真实相处、日期、礼物、谁明确答应。首次生日不拿此物顶替", "承诺、试图赶回、赶回与见到她逐层留存。没答应不添失约"], ["次生", "次年3月1日", "定", "生日夜的两个去处", "39", "接§§146–149与KTV G，同一晚只走一次，真实拿到的材料才有去处", "午夜后按实际相处写，既不复制首年电影也不自动进60"], ["订婚", "次年三月", "定", "宾客看到哪一段", "6", "真实材料、实际放映、哪些宾客听见、宁欣去向分开。公开揭示符合原章才核60", "门外迟到不等于看过全程。没有材料就留分支冲突，不伪造拍摄"], ["婚礼", "订婚后原定婚礼日", "定", "两家与两个身份", "6", "沿§150身份结果，家族、现场宾客与私下承诺各记其一", "婚礼只办一次，不把身份变化自动记成90"], ["终局", "次年六月或有效裁定", "门", "最后一个镜头", "6", "有明确裁定或旧档按实际。无同步裁定，沿03D兼容读法核§150已完成再处理§131六月账", "不重演婚礼，已结不重算，保留俊南最后镜头"], ["家中", "跨季", "常", "照顾与主动选择", "47", "早餐、换座、先给谁留言各自有原习。悠米同班与白家职责分清，§139特定条件独立", "无人欠白亲近，没做便当先问她是不是有自己的早课"], ["校网", "跨季", "常", "消息是否真的送达", "14", "来源、发布时间、版本、打开程度。图说只写可公开的所见", "推荐、收到、读完、相信、愿意转发分开；删除不擦已读记忆"], ["误会", "跨季", "常", "证据与追问", "43", "亲见哪一步就说哪一步。两人复述同一条仍是一个来源。继续追问有代价但可以查清", "不追问可以错过；澄清要传回原听众。禁止把疑点写成结论"], ["主场", "跨季", "常", "人脉与舆论", "46", "§33前白只知学姐表面身份。社团、论坛、私人授权逐层区分。尼克不知没收到的消息", "本人能省事也能拒绝。网帖撤下不等于所有人忘记"], ["留城", "跨季", "常", "四家与街坊", "9", "谁邀请谁、有无进门资格、谁请假。张家、白家、蔡家与林家分开，酒店看实际店名", "拜访未遇可留信，收到后才应答；人在异地只能通过有来源的联系"], ["短局", "跨季", "候", "临时邀约与代价", "48", "一项真实愿望、一项能兑现的好处、冲突的承诺、仍可挽回的时间。证据先核本人来源", "拒绝就让局落空，不能临时换人拦截。本人接受也只答应说清的那件事"], ["旁观", "跨季", "常", "从门外切回去", "13", "主动开启才给已发生的场外有限镜头，白的决定仍待本人作出", "切回同一刻原问题。关镜头不暗示有秘密，回看无二次结算"]]};
+const $=id=>document.getElementById(id),val=id=>$(id).value,show=(id,v)=>$(id).textContent=v,readN=id=>val(id)===""?NaN:Number(val(id));
+function tell(t,fail=false){show("msg",t);$("msg").className=fail?"bad":""}
+function choices(id,a){const sel=$(id);sel.replaceChildren();a.forEach(v=>{let o=document.createElement("option");o.value=Array.isArray(v)?v[0]:v;o.textContent=Array.isArray(v)?v[1]:v;sel.append(o)});if(a.length)sel.value=Array.isArray(a[0])?a[0][0]:a[0]}
+for(const n of ["actor","who","owner"])choices(n,PEOPLE);
+choices("traveller",PEOPLE.slice(0,-2));choices("type",TYPES.slice(0,7));
+const routes=[...tables.days.map((d,i)=>["〔返"+String(i+1).padStart(2,"0")+"〕"+d[0],dayText(d)]),...tables.year.map((d,i)=>["〔窗"+String(i+1).padStart(2,"0")+"〕"+d[3],access(d)])];
+choices("route",routes.map(([name],i)=>[String(i),name]));
+$("route").onchange=()=>show("lookup",routes[readN("route")][1]);$("route").onchange();
+const sample={kind:"base",day:4,time:"19:10",place:"地面包厢",face:"白子墨、陈俊南、俊南介绍的倩倩",line:"俊南刚说完“这是我女朋友，倩倩”。两袋炒粉还在你手上，没握手。",status:"试玩例。绿帽值0，雌堕值0，千花0、倩云0、宁欣0、悠米0，婚约在。",branch:"第四晚示例"};
+let hist=[sample],redo=[],state=rebuild(hist);
+const syncClock=()=>{$("day").value=String(1+Math.floor(state.time/1440));$("hour").value=clock(state.time).slice(-5)};
+const syncScene=()=>{for(let k of ["place","face","line","status"])$(k).value=state.scene[k]};
+function paint(force=false){
+ $("pub").value=report(state);show("when",clock(state.time)+"　·　"+state.view);$("undo").disabled=hist.length<2;$("redo").disabled=!redo.length;
+ syncClock();if(force)syncScene();show("personal",report(state,val("who")));
+ const tasks=state.tasks.filter(x=>!x.closed).sort((a,b)=>a.at-b.at);
+ choices("pick",tasks.map(t=>[t.id,t.id+"　"+t.note]));$("finish").disabled=!tasks.length;
+ show("pending",tasks.map(t=>clock(t.at)+"　"+t.who+"　"+t.type+"　"+t.note).join("\n")||"暂时没有登记的到期项");
+const alive=state.slots.filter(x=>!x.off).sort((a,b)=>a.depart-b.depart);
+ show("agenda",alive.map(x=>x.who+"　"+x.place+"　"+x.id+"\n"+clock(x.depart)+" 出发　"+clock(x.start)+" 到　"+clock(x.end)+" 离").join("\n")||"暂无预排。");
+ choices("moving",alive.filter(x=>x.depart>state.time).map(x=>[x.id,x.who+"　"+x.place+"　"+x.id]));
+ $("cancelSlot").disabled=!alive.some(x=>x.depart>state.time);
+ show("ledger","当前分支　"+state.branch+"\n"+state.notes.map(t=>t.id+"　"+clock(t.when)+"　"+t.who+" · "+t.type+"　"+t.note+" / "+t.source+(t.parent?"　← "+t.parent:"")).concat(state.settled.map(t=>t.id+" 核 "+t.root+"　"+t.tip+" / "+t.source)).join("\n"));
+}
+function apply(op){let h=hist.concat(op);const s=rebuild(h);hist=h;state=s;redo=[];paint();tell("已记录。当前公开断点已刷新。")}
+function replaceAllSteps(h){let s=rebuild(h);hist=h;state=s;redo=[];paint(true);tell("已切换断点。未导出的历史只存在当前页中。")}
+function click(id,f){$(id).onclick=async()=>{try{await f()}catch(e){tell("未更改记录。"+e.message,true)}}}
+const stamp=()=>({day:readN("day"),time:val("hour")}),face=()=>({place:val("place"),face:val("face"),line:val("line"),status:val("status")});
+click("advance",()=>apply({kind:"advance",...stamp()}));
+click("resetTime",syncClock);
+click("scene",()=>apply({kind:"scene",...face()}));
+click("new",()=>{const op={kind:"base",branch:val("branch").trim()||"独立档",...stamp(),...face()};rebuild([op]);if(confirm("已备份需要的旧记录？用当前时地和公开状态新开独立档。"))replaceAllSteps([op])});
+click("fork",()=>apply({kind:"fork",branch:val("branch")}));
+click("undo",()=>{if(hist.length>1){redo.push(hist.pop());state=rebuild(hist);paint(true);tell("已撤销最后一步。继续记录会另走一支。")}});
+click("redo",()=>{if(redo.length){hist.push(redo.pop());state=rebuild(hist);paint(true);tell("已重做一步。")}});
+click("lens",()=>apply({kind:"view",view:state.view==="只跟白"?"群像连载":"只跟白"}));
+$("who").onchange=()=>show("personal",report(state,val("who")));
+for(const id of ["note","bg"])click(id,()=>{
+ const bg=id==="bg";apply({kind:bg?"bg":"fact",id:val("fid"),note:val("fact"),source:val("from"),who:bg?"仅导演":val("actor"),type:bg?"幕后":val("type"),root:val("parent")});
+ for(const k of ["fid","fact","from","parent"])$(k).value="";
+});
+click("reserve",()=>apply({kind:"slot",id:val("sid"),place:val("destination"),who:val("traveller"),day:readN("sday"),time:val("stime"),travel:readN("travel"),endDay:readN("eday"),endTime:val("etime")}));
+click("cancelSlot",()=>apply({kind:"cancelSlot",id:val("moving")}));
+click("plan",()=>apply({kind:"debt",id:val("tid"),day:readN("due"),time:val("dtime"),who:val("owner"),type:val("tk"),source:val("issuer"),note:val("job")}));
+click("finish",()=>{apply({kind:"close",id:val("pick"),type:val("outcome"),note:val("effect"),source:val("proof"),confirmed:$("decided").checked});$("decided").checked=false;$("proof").value="";$("effect").value=""});
+click("record",()=>apply({kind:"book",id:val("bid"),root:val("original"),note:val("delta"),source:val("basis")}));
+click("vote",()=>{show("tally","");show("tally",ballot(readN("vd"),readN("vp"),readN("vc"),readN("vt")));tell("已按示例核算，未改变档案。")});
+click("dump",()=>{$("bundle").value=save(hist);tell("已导出在下方文本框。复制后另存。")});
+click("restore",()=>{let h=read(val("bundle"));if(confirm("用校验通过的分支替换当前记录？"))replaceAllSteps(h)});
+async function copy(id){let el=$(id);need(el.value,"先导出再复制");try{await navigator.clipboard.writeText(el.value);tell(id==="pub"?"已复制公开续档。":"已复制导演档，请单独保管。")}catch{el.focus();el.select();tell("文本已选中，可手动复制。")}}
+click("copy",()=>copy("pub"));click("copySecret",()=>copy("bundle"));paint(true);tell("当前为示例。若用自己的存档，先核对时地与上句。");
+</script></body></html>
