@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>散场以后，先打给谁 · 江城大学</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eae6dc;color:#273335;font:16px/1.76 system-ui,"PingFang SC",sans-serif;--dark:#163c3c;--red:#9a412c;--paper:#fffaf0;--line:#d8d1c0}header{background:#133839;color:#fff5da;position:relative;overflow:hidden}header:before,header:after{content:"";position:absolute;width:170px;height:170px;transform:rotate(45deg);border:1px solid #728e80;right:2%;top:38%;opacity:.35}header:after{right:6%}
+.wrap{max-width:820px;margin:0 auto;padding:22px clamp(14px,4vw,35px)}header .wrap{position:relative;z-index:1}small,.sub,summary,label{font-size:14px}header small{letter-spacing:.22em;color:#ffce8b}h1,h2,h3,p{margin:0}h1,h2,h3,.prose{font-family:"Songti SC","Noto Serif CJK SC",serif}h1{font-size:clamp(25px,5.4vw,42px);letter-spacing:.055em;font-weight:600;line-height:1.4}header p{font-size:14px;color:#c4d7d3;padding-top:5px}
+.row,.modes{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.modes{justify-content:space-between;margin-bottom:15px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 0 13px}.days span{border-radius:6px;text-align:center;background:#dcdace;padding:8px 2px;font-size:14px;color:#535851}.days .done{background:#cedbd3}.days .today{background:var(--dark);color:white}.days i{display:block;height:2px;background:#aaa797;margin:4px auto;width:70%}.days .done i,.days .today i{background:#bc603c}.days .today i{background:#ffce8b}
+button,select{font:inherit;padding:9px 14px;border:1px solid #a4aaa1;background:#f7f4ec;border-radius:7px;color:var(--dark);min-height:44px;max-width:100%;cursor:pointer}button:hover,select:hover{border-color:#86503b;background:#f0e3d0}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c37729;outline-offset:3px}.go{background:var(--dark);border-color:var(--dark);color:var(--paper)}.go:hover{background:#285553}.actions button{flex:1 1 140px}
+.card{position:relative;box-shadow:0 8px 24px #372f2010;background:var(--paper);border-radius:12px;overflow:hidden}.card:before{content:"";display:block;height:5px;background:repeating-linear-gradient(115deg,#a54d36 0 12px,#f7cf96 12px 18px,#163c3c 18px 30px,#f7cf96 30px 36px)}.inside,.actions{padding:clamp(17px,4vw,33px)}.actions{border-top:1px dashed #b5ac98;padding-top:20px;padding-bottom:20px}.tag{font-size:14px;color:var(--red);font-weight:650;letter-spacing:.05em}.tag b{font-variant-numeric:tabular-nums}h2{font-size:clamp(22px,4vw,31px);line-height:1.45;margin:7px 0 16px}.prose p{font-size:clamp(17px,2.6vw,20px);line-height:1.94;margin-bottom:13px}.prose p:last-child{margin-bottom:0}.brief{padding:11px 15px;background:#f2e9d7;border-left:3px solid #a74932;font-size:15px;margin-bottom:15px}.cut{background:#243639;color:#fff6e2}.cut .tag{color:#ffc88b}.cut .go{background:#f9cf99;color:#342f21}.cut h3{color:#ffd49d;font-size:17px;margin-top:14px}.cut .prose+.prose{padding-top:12px;border-top:1px solid #5b6a64;margin-top:16px}
+details{border-bottom:1px solid #c6c4b9;margin:7px 0 14px;padding:8px 0;color:#425653}summary{cursor:pointer;min-height:38px}details p{margin:4px 0 12px}#tools{margin:13px 0}#tools button{flex:auto;font-size:14px;background:transparent}#tools button:hover{background:#fffaf0}.sub{color:#58635e}label select{display:block;font-size:16px}label{min-width:126px;flex:1 1 40%}label select{width:100%}.card:focus{outline:none}#flash{font-size:14px;min-height:20px;color:var(--red)}#log{font-size:15px;max-height:320px;overflow:auto;white-space:pre-wrap}
+@media(max-width:520px){.wrap{padding-top:15px}select{padding:7px 4px;font-size:16px}.actions button{flex-basis:100%;text-align:left}.days span{font-size:13px}.inside{padding-bottom:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><small>江城大学　 /　 连续剧场 12</small><h1>散场以后，先打给谁</h1><p>七天　·　两张名单　·　你只在其中一个地方</p></div></header>
+<div class="wrap">
+<div class="days" id="daysbar" aria-label="故事进度"></div>
+<div class="modes">
+<label>读者视角<select id="mode"><option value="bai">只跟白子墨</option><option value="ask">每幕问我</option><option value="all">追看全部</option><option value="尼克">只看尼克专场</option><option value="同盟">只看同盟专场</option><option value="女主">只看女主专场</option><option value="女配">只看女配专场</option></select></label>
+<label>周六天气 · 开局后固定<select id="sky"><option value="sun">晴天</option><option value="rain">阵雨</option></select></label>
+</div>
+<main id="card" tabindex="-1" aria-live="polite"></main>
+<div id="tools" class="row"></div><div id="flash" role="status"></div>
+<details><summary>白子墨的随手记</summary><div id="log"></div></details>
+<details><summary>怎么玩与如何续读</summary>
+<p>从周一开始，每天决定一件大事和一次晚间回应。选择后才走时间。游戏内改变行动请用“撤回一步”，它会同时撤销对应的场外结果。读者开关与观看都不改变记录。</p>
+<p>场外依主要人物分类，其他人物也可出镜。追看只在行动后显示对应短篇。回到白子墨，便只看自己经历的事情。不同天气可另开一周比较。此页属于独立试演，正式游玩允许提出其他办法。</p>
+<p>能用浏览器本地存储时自动保留本页的选择。若受限，刷新前请复制续读码。恢复会替换当前进度。公开摘录只含白子墨的经历。续读码能还原分支，整页源码包含剧透，请勿当成无剧透记录分享。</p>
+<div class="row"><button data-a="code">显示续读码</button><button data-a="load">输入续读码</button></div><p id="token" style="overflow-wrap:anywhere"></p>
+</details>
+<p class="sub">独立试演，不写入正式剧本存档。仅文字，无需联网。</p>
+</div>
+<script>
+'use strict';
+const days=[{"day":"周一","am":{"time":"17:25","place":"活动中心·两张名单","text":"温婉瑜把一张下月值班表压在桌角。“周六的春声夜，三十六个人，每人十八。谁来讲开场，谁负责往后四个周末的晚场联络，分开定。周日我们听现场的人怎么说。”她刚说完，张宁欣已把写着“六点开饭”的纸翻了过来。背面有一行小字，隔着纸看不清。周芮补了一句，“分班表今晚核过才算登记。想接晚班，名单、借箱和搭档都要有。想领开场，就来一次试音。”","options":[["去拍开场样片","导演把那张放大了的餐券交到你手里。摄影机一开，下面几个新生真喊了声白学长。散场时有人问你能不能也给他签个名。"],["跟宁欣核对最后一班","宁欣看着你在核过的那栏打了勾。表上前二十四个人六点休息，末尾十二个人从五点半一直忙到八点半。宁欣把那十二行转过来，“我怕你只见过他们穿演出服的样子。看，拆台的也是他们。”"],["听千花试一次空台","千花站在离话筒两步远的地方，唱到一半笑了。“哥哥，刚才我把全场想成了一个人，然后我发现你坐那儿真的很像来收房租的。”她又唱了一遍，这回眼睛没有从你身上移开。"]],"cuts":[["同盟","唐沫兮把最后发言的机会留给了温婉瑜。会长当众把两份职责说得清清楚楚。散会后程潇问她为什么肯让。她将桌上两张名牌分开半尺，“她自己说的，到了星期日，哪怕她再讨厌谁，都会替这句话撑腰。”"],["尼克","17:50，南门十七号。尼克在柜台旁等老板给一份已经凉了的演出套餐换盒。听见“下一趟最少十八份”，他问的却是“隔壁那家放映厅，每周六最后一班几点收？”老板说不知道。他在杯套上画了两个并排的门，打算明天自己去一趟。"]]},"pm":{"time":"21:10","place":"白家·晚饭之后","text":"群里跳出一份附件，名字长得看不见后缀。周芮说核表回执今晚九点半关。蔡倩云发来另一条语音，“我爸终于答应让我把那一柜子旧东西搬出来了。给你看件好玩的？”","options":[["读完分班表，回执确认","第25至36位，20:30休息。统一签收栏还空着。联系人旁边有个铅笔写的问号。"],["跟倩云翻旧东西","屏幕一晃，出现一张歪掉的儿童合照。倩云用手蒙住一半，“你先猜，当年我旁边那颗没穿校服的土豆是谁？”她把照片留到最后才放下。"]],"cuts":[["女配","温婉瑜在家反复听白天那段开场，把别人给自己加上的“总策划”三个字剪了。“给我当会长的最后一个春天，留点儿比头衔好听的。”她把剪好的版本交给周芮，没告诉唐沫兮。"]]}},{"day":"周二","am":{"time":"17:35","place":"槐安街·店门口的小白板","text":"十七号的白板擦得只剩几道蓝印。老板当着你和尼克的面写下“第二趟，十八份起送”。他指指隔壁的器材室，“自己来取就没这一条。两个提箱，每箱六份，找两个人，最晚周五五点五十把人名和借条一起给我。周二能先借，周三最后一批只给带了分班表的人。没核过表的，明天得凭今天的借条才能补核。”宁欣在店外等一份不放葱的面。","options":[["先借两只提箱","管理员掏出一串钥匙试了三回。借条上写着“借用人须到场或提前登记替补”。右下角留着第二位提箱人的空格。箱子留在店边，周六凭条领。"],["和宁欣算另一笔账","宁欣把筷子搁在碗沿，用两根手指推给你一张折过的票。“多买六份要一百零八块。你家当然拿得出来。”她把票翻过来，背后是下个月的四个周六。“等你毕业了呢？”她没有急着等答案，把第二双筷子拆给你。"],["去旧家具店看俊南的椅子","俊南坐着转了半圈，椅背自己又把他推回来。吴世凡蹲在底下笑到发抖，“这东西能练腰。”俊南拍了一张没带滤镜的照片发到三人群，连你们后面那面镜子里的笑脸都在。"]],"cuts":[["尼克","18:12，隔壁小放映厅。尼克被场务问住了。“六个人就得在你那儿买？我凭什么替他们答应？”他把推到对方面前的订餐表收了回来，买票坐完一场自己不喜欢的短片。片尾字幕里，夜场机务只有四个人。还有两位是外景录音，收工后去哪儿得看天气。"],["同盟","程潇回练声间录了两遍开场。第一遍每个名字都叫得格外甜，第二遍只问台下谁愿意替最后走的人开一扇门。唐沫兮听完回了八个字，“第一遍好听，留第二遍。”程潇没听她的，两版都存了。"]]},"pm":{"time":"21:15","place":"白家·谁来署名","text":"小薰交来的节目单上，排在最后的是两个空格。她留言，“学长，设计和画画这两行，写一个名字会不会显得我太想出风头？”同一时间，店家发了周六的完整规则。","options":[["让小薰写两次全名","对话框上方“正在输入”亮了又灭。最后她发来一张放大到只剩六个字的截图。楚娇薰。楚娇薰。两个薰字都用红线检查过。"],["读完店家规则","订单两次确认，周五17:50交方案，周六19:55锁单。已经登记自取的人没到，条件配送单够数才能启用。不够就发每人十八元的通用餐券。商家不会做两遍饭。"]],"cuts":[["同盟","林倩倩在校外后期室退了一份“熟人价”。对方要她把剪辑和出镜当一份钱算。她把两行工钱分开，拍给对方，“少做一件也行，你挑。”对面改了合同。她把这套带两栏署名的空表寄给陈雅琳。"]]}},{"day":"周三","am":{"time":"17:30","place":"旧物交换桌·能走多远","text":"悠米用小螺丝刀拧紧了旧钟的后盖。隔壁器材室五点五十分落锁。广播在招临时试镜的学生。交换桌在十七号隔壁，广播室只在街口留一台外录机。三处都在排队，赶完一处另外两处就收了。","options":[["去器材室办最后一轮","按手中材料办理。"],["在交换桌帮悠米收尾","她朝你摊开手。你还没拿起那块表，她先把手往回一缩，“不对。今天你坐我的位置，我来当一回顾客。”她学刚才那位学姐催了你三遍，又忍不住告诉你小螺丝掉在哪儿。"],["去录剧场门口的欢迎词","程潇按掉第一遍，“白少，门口人来人往，你当他们认识你。你刚才那句听起来像是要跟人借钱。”她让你站到门外，隔着一道门再说。第二遍她没忍住，自己先给你鼓起掌来。"]],"cuts":[["女主","18:00，北馆外。倩云在等捡到鞋袋的同学回电。尼克把一张皱掉的旧票给她看，“你那天最后一步踩到这儿，下面坐着的人都往前了一点。”她问他是不是看了录像。他摇头，“我就是往前坐的那个人。”她伸出手要票。他真给了。她在齿孔旁边添了一只铅笔画的小人，才还给他。"],["同盟","萧雪把放映厅负责人的电话打回去。“我可以让外景组自己选晚饭。别替我出钱，也别把我的名字挂在你们台上。”她要一份不带活动标识的菜单，确认录音师能拒绝以后才点头让人转发。通话结束，摄影棚已经等了她七分钟。"]]},"pm":{"time":"21:10","place":"两份回复","text":"场务小叶在工作群里找周六能一起提箱的人，“我只能接一组。今晚先报，明天傍晚我再确认最后一次。”宁欣从训练回来，发来一张被水泡皱的纸，“你觉得这字像不像一只鸡？”两个人都只有一会儿空。","options":[["先跟小叶约定第二个人","她回了一个很大的好。“就算后来用不着，也跟我讲一声。我可以去看一场不用给人搬东西的演出。”她把周六这段空了出来，等周五最终确认。"],["跟宁欣通一会儿电话","原来那只鸡是她在记账时画的天鹅。她笑到把手机拿开，回来时声音近了些。“你等我一下，先别挂。”水壶跳闸。她在电话那头安安静静喝完了半杯水。"]],"cuts":[["女配","吴世凡抱着刚买的橘子，走得比平时慢了一半。宫梦莹的鞋刚磨破，他没问她脚疼不疼，只顾讲今天替补一上来就把球扔给了裁判。她听出他在等自己，走两步，主动把手塞进他空着的那只手里。"]]}},{"day":"周四","am":{"time":"17:40","place":"南门·三张空椅","text":"十七号门口，俊南给你留了一张椅子。“十八点十分得走，过时咱俩连汤都分不着。”小叶在旁边的器材室收搭档名单。隔着街，程潇在合练用的临时舞台上举起小喇叭，“白少，最后一次带观众试开场。只给你留这一次啊！”","options":[["去找小叶走一趟取餐路","小叶装了六瓶水让你试手，“空箱你当然觉得轻。”两个人从店门口走到剧场侧门，连换一次手的工夫都算进去了。她在搭档一栏留了名字。周五还得交齐借条和名单。"],["跟程潇试一遍全场开场","她把最响的那句话留给了你。第一排的新生很给面子，第二排跟着站了起来。程潇拿手里的稿子扇风，“你很会让别人替你高兴。白少，你知不知道这也是本事？”"],["坐下赶完这半小时的饭","吴世凡用筷子在桌上画了一套新战术。俊南把最后一颗肉丸推过中线，“你没考虑到这位中锋他不想上班。”十八点零九分，三个人终于把那颗球分了。"]],"cuts":[["尼克","18:05，放映厅。四份机务菜单都签了字，两份外景只写了晴天。场务问他怎么不干脆垫两份。尼克把自己那栏的签名擦掉，“钱能垫，吃饭的人不能替他们长出来。”他原本打算印整版菜单。现在他拿自己退掉那版印刷的钱，给两边印了可以分开的窄条。"],["女配","陈雅琳在棚里试唱。客户想一口气买掉她唱错的那声笑，她没答应。她先把那声笑发给倩倩，“你听，跟你上星期在我家那一声像不像？”对话框安静了很久。今晚对方有自己的工作，谁也没再催。"]]},"pm":{"time":"21:00","place":"散场工作群·那两个名字","text":"小薰私信你，替另一个厅的两位晚班灯光师问了一句，“他们也想订晚餐。只在下雨、有人腾出位置的时候跟着买，行吗？”他们自行付款。店家给你发过一个候补登记入口，今晚九点十分停止登记。千花敲了敲你的门，手上套着一只折纸狐狸。","options":[["把候补入口转给小薰","二十一点零八分，店家回复“两位已自行登记，下雨才启用，原订者优先”。你没把任何人的号码交给第三方。小薰回了两个画得很像真人的鞠躬小人。"],["让千花把狐狸演完","她把你的台灯往墙上一照。纸狐狸爬到墙上，刚学会叫哥哥，耳朵就垮了。她赶紧去扶，自己笑得比狐狸还大声。等重新把耳朵粘好，报名已经结束。"]],"cuts":[["同盟","唐沫兮坐在后台最后一级台阶上等程潇换鞋。“你给白子墨留的是哪一段？”程潇说是最响的那段。她把鞋带拉紧，“学姐，我真想让他这次把台撑起来。要是台下冷了，下一句是我接。”唐沫兮把原本打算再改的手卡塞回包里。"]]}},{"day":"周五","am":{"time":"17:25","place":"会务桌·还剩二十五分钟","text":"会务桌上摊着两张纸。白子墨那张在左，尼克的在右。温婉瑜先把付款栏捂住，“谁家能多出一百零八块，我一点都不想知道。你们谁能把人名、到场时间和没来怎么办说清楚？”宁欣看了眼墙上的表，“让他自己选。”纸角还印着一行字，开场样片入选者或现场试过音的人可在明晚领讲。","options":[["提交两人自取，自己领队","核名单、双箱、搭档。"],["与尼克共同签联络单","尼克把笔横在两人中间，“我的人去接车。你愿意到侧门清点，我们就把两个人的名字都写上。确认配送以前，我不敢答应你有车。”温婉瑜在两份职责中间划了一道竖线。"],["把精力留给节目和演员","你拿走了台口那沓手卡。程潇从下面抽出一张倒着的卡片，“你再晚一点，明天全场都得跟我一起念反了。”她在你手背上印了个小小的验收章。"]],"cuts":[["女主","18:05，活动中心。张宁欣看了两遍尼克做的窄条，“这上面缺个名字。”尼克以为是店主。她把笔尖移到他空着的经办栏，“你怕签了，他们下个月也来找你？”他抬眼看她，“我倒怕他们不来。”她把笔递过去，“这句话比你刚才在里面那三分钟实在多了。”"],["同盟","林倩倩把工作人员拍到的一张侧脸从自己负责的短片里删掉。片子少了最有意思的半秒。她给甲方打字，“本人没点头。给我留十分钟，我拍一版更好的。”她用两只空椅和一支递到一半的话筒补上那半秒，顺便讨回了一行剪辑署名。"]]},"pm":{"time":"21:15","place":"最后一个替补名额","text":"会务组转发了小叶写的提醒。“已核过自取的人，九点半前能补一位替班。登记后你没到，她会和我一起取，主要联系人就写实际干活的。没走自取的也可以现在把我这段时间还我。”倩云那边正在试明天去剧场的发型。","options":[["办完交接，让小叶有个准信","依自取是否通过回复。"],["陪倩云挑明天的发型","她先扎了个高马尾，又把头发全放下来，最后捂住镜头。“你等一下，我觉得这两种都不行。”等她再出现，额头上夹着四枚不同颜色的小夹子。她让你挑一枚，说明天好认。"]],"cuts":[["女配","温婉瑜在打印机前等了五分钟，终于拿到一张只有两行的表。周芮问，“你真打算把台上那一位和台下那一位分开写？”她用指甲在纸上刮掉一个黑点，“要是碰巧是同一个人，我就给他写两次。”"]]}},{"day":"周六","am":{"time":"19:35","place":"春声小剧场·最后二十分钟","text":"第一批二十四份已经交清。第二批十二个人要等到八点半。店家给你看的钟快了一分钟，下面贴着一句话“以会务钟为准”。会务人员在十七号门口核人。前台排起合影的长队。千花从台侧往外探了一下头，指着她耳朵边那只时好时坏的返听。要去店里，现在走还来得及。","options":[["去核到场，再接最后十二份","按登记版本赴约。"],["留在前台，跟观众拍完合照","前厅收灯前，有个男生穿过人群跑回来，想让你在两张节目单上都签字。“我室友下晚班，他怕你走了。”你的签字笔写到第二张，刚好没水了。他从裤袋里又掏出一支。"],["去台侧陪千花等音响师","她先让你别碰线。等音响师换好耳塞，千花忽然把话筒握紧，“哥哥，你待会儿坐第一排。我刚才以为自己又要听不见了。”下一次进歌，你能看见她先往第一排看了一眼。"]],"cuts":[["同盟","19:48，后台。程潇把最后一页台本撕成两半，半张递给等在幕后的楚娇薰。“你自己念这一段。”她让掉十七秒，把最容易让观众记住的那句开头仍留给自己。小薰在背面写了一个大大的“慢”，等着上场。"],["女主","20:42，剧场外。蔡倩云把散掉的发夹收进掌心。尼克手里攥着一张旧票，齿孔旁的小人已经被折出白痕。她认出来，问他还留着干什么。他把票翻过来。背面写着今天的日期。“我想看看她今晚还会不会让人往前坐。”倩云伸手把票按平，“今天最后一步改了。你看见了吗？”"]]},"pm":{"time":"22:20","place":"白家·被静音的三人群","text":"俊南和世凡都没有催你回消息。屏幕上方还挂着你们三个的老群名。会务组另发来一份只限当事人看的签收回执。今晚你还想花几分钟在哪边？","options":[["把回执读完","只读取已经签过的记录。"],["回朋友群聊点别的","吴世凡发了个比赛结束前差点摔倒的动图，配字“兄弟，看我这步像不像故意的”。俊南的回复还没来。你们把那一下倒过来放，居然像是被一只看不见的手从地上拎起来。"]],"cuts":[["同盟","萧雪在工作间收到片尾。原本她的名字排在最上面，她让助理往后放，把值机四人的名字一字排开。助理问这算不算卖给尼克一个人情。“人家自己花钱吃的饭，哪来那么多我的人情？”她把片子退回去，让人补上少写的一个姓。"]]}},{"day":"周日","am":{"time":"14:00","place":"活动中心·空白的第一行","text":"温婉瑜拿出第一天的两张纸。左边是台前节目单，右边是下个月的四个周末。她把两张纸压得一样平。“先决定下次有事给谁打电话。再说说，你们各自最想留住的那一件事。”走廊外有人来送刚冲好的照片。","options":[["留在会场，把经过说清楚","按你办过的事和读过的凭据发言。"],["去领照片，问台下的人","照片墙上有张拍坏的，前面一排人全在鼓掌，焦点却落在幕边一只抬起来挡光的手上。摄影师问要不要重洗。那位站在最后面的人倒先开口，“给我留着吧。整场就这张有我。”"],["回家吃一顿迟到的午饭","十四点四十五分到家。悠米把饭菜重新分盘，“少爷，您等会儿要是想问工作群，吃完再问。今天我想把这口汤趁热喝掉。”白家的餐桌那么长，她把自己的碗放在离你很近的位置。"]],"cuts":[["同盟","15:10，活动中心。程潇把一串备用钥匙放到唐沫兮面前。唐沫兮没接。“我毕业以后，你还想大老远送回来？”程潇愣了一下，把钥匙收回自己包里，“那这一回，我自己定开门的时间。”"],["尼克","16:20，白家客房。尼克把那张画着两个门的杯套展平，抽出转学分材料。邮件退回来一件，要求补课程大纲原文。他往椅背上一倒，盯着天花板看了十几秒，给原学校写信。到了落款才发现，自己把姓打了两遍。"]]},"pm":{"time":"21:00","place":"卧室门前·谁先开口","text":"白家的钟敲了九下。手机上有一条会务组的正式通知。门外还有人停了一会儿，指节在门框上很轻地碰了两下。","options":[["先去开门","按本周两人实际共同经历接话。"],["自己安静一会儿","脚步声远了。你还能听见楼下冲杯子的声音。过了好一会儿，一枚折起来的节目单从门缝下塞进来，纸上没写字。今晚不必再追着谁问答案。"]],"cuts":[["女主","张宁欣把这个星期的账合上。她划掉周一那句“再帮他对一遍”，在下面留了一行空白。她拿笔点着纸，想了想，在另一页写上了自己下个周末要做的事。"]]}}];
+function state(h,rain){
+ const [m,mm,t,tt,w,ww,k,kk,f,ff,s,ss,u,uu]=h;
+ const roll=m===1||mm===0||(w===0&&t===0), bins=t===0||(w===0&&roll), partner=ww===0||k===0;
+ const ready=roll&&bins&&partner, signed=ready&&f===0, stand=signed&&ff===0;
+ const spot=m===0||w===2||k===1, joint=f===1, alt=kk===0, enough=!rain||alt;
+ const n=rain&&!alt?16:18;
+ let owner='pending';
+ if(h.length>=11){
+  if(signed&&s===0)owner='bai';
+  else if(stand)owner='relay';
+  else if(!enough)owner='desk';
+  else if(joint&&s===0)owner='both';
+  else owner='nick';
+ }
+ const winner={pending:'待定',bai:'白子墨',relay:'小叶和替班同学',desk:'会务值班台',both:'白子墨、尼克',nick:'尼克'}[owner];
+ return {m,mm,t,tt,w,ww,k,kk,f,ff,s,ss,u,uu,roll,bins,partner,ready,signed,stand,spot,joint,alt,enough,n,owner,winner}
+}
+function lacking(x){return [!x.roll&&'已核分班表',!x.bins&&'双箱借条',!x.partner&&'搭档确认'].filter(Boolean).join('、')}
+function before(h,rain){
+ const x=state(h,rain);
+ switch(h.length){
+ case 1:return x.m===2?'楼下又传来那句清唱。这回千花唱到“房租”两个字，自己先破了音。':'';
+ case 2:return x.mm===1?'倩云发来了照片的另外一半。那颗土豆原来还拉着你的手。':'';
+ case 3:return x.t===1?'宁欣把那张票拍给你。四个周六下面各画了一条短线，没替你填名字。':'';
+ case 4:return x.bins?'借条在你手里。管理员今天也肯帮已借箱的人核清最后十二个名字。':x.roll?'你能出示分班表，今天还有最后一次借箱的机会。':'管理员写得很清楚。没有分班表只能询问，今晚不会再发借条。';
+ case 5:return x.w===1?'悠米发来一张旧钟的照片。秒针走过十二点，她在旁边画了个很小的勾。':'';
+ case 6:return x.partner?'小叶见你便挥了下手，“昨晚约过啦。你愿意的话今天来试重量，不来也给你留着。”':'小叶说今晚六点十分封搭档名单。她现在还能接一组。';
+ case 7:return x.tt===0?'发件人下面还挂着那两个写对了的全名。这回她没再问会不会太多。':'';
+ case 8:return (rain?'明晚有雨。两名外景录音师确定转去别处。':'剧场贴出天气确认。明晚晴，外景录音师在本厅收工。')+(x.ready?'你的名单、借条、搭档已经齐了。':'你这边还缺'+lacking(x)+'。截止前能问清原因，已封的名额不会重开。');
+ case 9:return x.signed?'会务短信确认了你和小叶的取餐安排。':x.joint?'你和尼克签的是有车才生效的联络单。明晚还要到侧门清点。':'会务发回的自取名单上没有你的名字。';
+ case 10:return (rain?'雨把横巷的石板洗得发亮。':'横巷干燥，天边还留着一点亮。')+(x.spot?'刚才是你领的开场。掌声大得让第二句差点没接上。':'程潇领了开场，你从侧面听见台下跟她一起念最后半句。')+(x.signed?(x.stand?'你已经登记了替班，自己不去，实际提箱的人负责。':'你答应了去提箱，还没有人接手。'):x.joint?'你签了有车就到侧门清点的约。':'你没有签晚班任务。');
+ case 11:return (x.ff===1?'你认出了倩云头上那枚小夹子。她从谢幕的人群里朝你晃了一下脑袋。':'')+(x.s===2?'千花对你说了两遍“第一排”，第二次已经没有声音了。':'');
+ case 12:return x.ss===0?'你手机里留着昨晚的签收回执。':'会场给每个人留了核对原单的时间。你昨晚没看，现在还来得及。';
+ case 13:return '会务通知已送达，预览写着“下月先联系'+x.winner+'”。';
+ default:return ''
+ }
+}
+function receipt(x){
+ return {bai:'两箱各六份，白子墨与小叶在店门交接，二十点二十五分前十二份全到。',relay:'两箱各六份，小叶和登记过的替班同学签收。没有人冒签你的名字。',desk:'店家只凑到十六份，没有出车。会务台发出十二张各十八元的通用餐券。',both:'十八份同址配送。外部六份分开付款，十二份由尼克接车、白子墨清点。',nick:'十八份同址配送，外部六份自付。尼克接车、核清十二份，最后一笔落款是他。'}[x.owner]
+}
+function saturday(x){
+ let line={
+ bai:'你和小叶准时在店门口签了字，八点零五分各接一只箱子。回到剧场，第十二份放到桌面，尼克正给放映厅回电话。“他们自己取到了。你们按原计划自己用餐，谢谢。”他挂掉电话，腾开双手，替你们把门推到底。',
+ relay:'小叶在约好的时间等到了替班同学。她们两个把提箱叠到墙边，名单上打了两个勾。你先前办的替班手续派上了用场。',
+ desk:'柜台上的配送牌已经翻到背面。温婉瑜把通用餐券分到十二个人手上。尼克在旁边把手机里那张预计到场表删掉了两行，自己去跟店主道歉。',
+ both:'尼克撑住侧门，你清点到十一。最下面那份被装进了放映厅的袋子。你俩一起按住袋口，差点撞个满头。尼克先松开手，“幸亏这边有你。”他把两个人的名字并排写上。',
+ nick:'侧门前的车里码着十八份。尼克先递给放映厅的人六份，余下十二份从你面前一个个经过。店家把下个月的空单夹到他胳膊底下。他腾不开手，温婉瑜很自然地替他接了过去。'
+ }[x.owner];
+ if(x.s===0&&x.owner==='nick')line='你到店时，值班员把名单给你看。你没签清点职责。他请你先走回侧门，帮忙撑一下门。'+line;
+ if(x.s===0&&x.owner==='desk')line='你赶到店里，核了两回人数。二十点半回到剧场，'+line;
+ if(x.s!==0)line='二十点半，回到剧场前厅。'+({
+ relay:'小叶和一位挂着替班牌的同学正把最后一只提箱收好。小叶朝你比了个放心的手势。',
+ nick:'十二个人在领饭。温婉瑜追着尼克走了几步，把下个月的空单夹在他胳膊底下。她走过来时还记得恭喜今晚的开场很成功。',
+ desk:'温婉瑜把最后一张通用餐券递给撤场的同学。她的文件夹上别着一张盖了未成团章的配送单。'
+ }[x.owner]);
+ if(x.s!==0&&x.signed&&!x.stand)line+=' 小叶退回借条，“我准时到了。下次你不来，至少提前告诉我。”';
+ if(x.s!==0&&x.joint&&x.enough)line+=' 尼克递给你那张纸。你名字下面只有一条空着的清点栏。';
+ return line
+}
+function result(h,rain){
+ const i=h.length-1, a=h[i], day=days[Math.floor(i/2)],row=day[i%2?'pm':'am'],x=state(h,rain);
+ let msg=row.options[a][1];
+ if(i===4&&a===0)msg=x.bins?(x.t===0?'管理员从盒底抽出一份名单，陪你把最后十二行又核了一遍。两只箱的借条还有效。':'你把分班表放到桌上，管理员赶在收钥匙前签了字。两箱借条到手，第二个人还得另找。'):'管理员看了眼没填的领用单，“得先看到哪十二个人。今天没法给你开。”他仍教你怎么把箱底的卡扣按紧。';
+ if(i===8&&a===0)msg=x.signed?'温婉瑜在你的借条上盖了章。“你和小叶，周六十九点五十五之前在店里签到。来不及就趁今晚另报替班。”温婉瑜让尼克另填一份待命单。':'温婉瑜圈出缺的那一栏，“'+lacking(x)+'。我只能收齐件。今天你可以把原因问清楚，晚班先留给可执行的方案。”';
+ if(i===8&&x.partner&&!x.signed)msg+=' 小叶收到系统的释放通知，回了句“那我去买票了”。';
+ if(i===9&&a===0)msg=x.signed?'小叶答应帮你确认替补。二十一点二十七分，值班群里到齐三个人的确认。你仍是第一顺位。':x.partner?'你又给小叶单独报了一声。她说票已经买到，回了一张最后一排的座位图。':'会务组回了你一句“你没占用搭档，名单已核”。你把桌上的纸归到一处。';
+ if(i===10)msg=(a?msg+' ':'')+saturday(x);
+ if(i===11&&a===0)msg=receipt(x)+'\n最下面一行是会务备注，“周日两点，原件可查”。';
+ if(i===12&&a===0)msg=(x.ss===0?'你调出昨晚那张照片。':'你把桌上的原单翻到第二页。')+receipt(x)+(x.alt&&rain&&['both','nick'].includes(x.owner)?' 周芮读出小薰发来的备注，“这两个人的入口还是学长替我找的。”温婉瑜给你补了一行候补联络。':'')+' 温婉瑜把笔搁下，“那好，下个月先找'+x.winner+'。”';
+ if(i===13&&a===0)msg=x.s===2?'千花把一只纸狐狸举到你眼前。“哥哥，我从台上往下看，第一排有你，真的不一样。”她把狐狸留在你掌心。':x.w===1?'悠米把那只走准的表递给你。“少爷，今天交付。请您这位师傅验收一下。”分针刚好挪到最上面。':x.kk===1?'千花探进来一张折纸狐狸的脸。“哥哥，今天它会叫别的了。”门外立刻传来一声特别不像狐狸的猫叫。':'悠米递过来一件刚熨好的衬衫。“少爷，明早走哪条路？我想顺道去一趟邮局。”她站在那儿等你，不替你定。';
+ return msg
+}
+function cut(h,rain){
+ const i=h.length-1,x=state(h,rain),d=days[Math.floor(i/2)],raw=d[i%2?'pm':'am'].cuts;
+ return raw.map(([who,t])=>{
+ if(i===0&&who==='尼克'&&x.m===1)t+=' 尼克走前把店主的纸巾盒扶正。他在小票背面写下“先拿分班表”。';
+ if(i===2&&who==='同盟'&&x.m===2)t+=' 千花发来一段试唱。程潇听完，把那句最亮的衔接往前抢了半拍。';
+ if(i===4&&who==='女主'&&x.mm===1)t+=' 回家路上她又翻到周一那张合照。这次她给白子墨那半边补画了顶帽子，没发，自己欣赏了一站。';
+ if(i===6&&who==='尼克'&&x.k===1)t+=' 外头的掌声穿过大门，尼克听见主持人正在喊白子墨的名字。他往外看了一眼，把两张小纸条各折了三折。';
+ if(i===8&&who==='女主')t+=' '+(x.signed?'她又把会务留存的那份盖过章的借条推到他眼前。“别急着签正选。我未婚夫也准备齐了。”尼克把纸拉回来，认真添上待命两个字。':x.joint?'她把两人的职责用尺子隔开。“明晚你们别都站在门口，里面没人接。”':'她把笔帽按紧，“先说好。他没签的事，你明天不能拿来数落他。”');
+ if(i===9&&who==='女配'&&x.signed&&x.stand)t+=' 周芮把刚收到的替补确认夹进后页。';
+ if(i===10&&who==='女主')t+=' '+(x.owner==='desk'?'“没看到，我忙着跟店家解释。”他把票重新递给她。倩云有点失望，没把动作补给他看。':'“今天你往后退了半步。”他说，“我在侧门那块返场屏上看见的。”倩云拿出铅笔，又给那个小人添了一双鞋。');
+ if(i===12&&who==='尼克')t+=' '+({bai:'他给白子墨写了一句“星期六的箱子，能借我看一下吗”，读了两遍才按发送。',nick:'店家上来就问下周几点收工。他打开一张新表，第一项写下“先问最后走的那个人”。',desk:'他给放映厅回电，坦白当初太晚才确认下雨后的缺口，没来得及备齐替补。',both:'他打开下周的表，真给白子墨那一栏留出了位置。',relay:'小叶打来电话问他窄条在哪印。他把号码报了两遍。'})[x.owner];
+ return [who,t]
+ })
+}
+function ending(h,rain){
+ const x=state(h,rain);
+ const s={
+ bai:['名字写了两遍','下周一，小叶抱来下个月的四张空表。店家先跟你确认最后一批到场人数。尼克把笔递回来，“下次我也得先问你。”'],
+ both:['两个人都得接电话','下一周，第一通电话打给你，第二通打给尼克。你知道少一份饭该问谁，他知道多来两个人怎么加单。会务人员把你们拉进同一个四人群。'],
+ nick:['掌声停下以后','星期一，店家先拨了尼克的号码。你在旁边提醒店长上次的事，店长笑着拍拍你肩膀，“白少，我知道。下回开场还得是你们年轻人来。”说完转身，把最关键的那句“最后一批几点散”问了电话那头。'],
+ desk:['十六份，差两份','会长将第一联留在自己桌上。下一次四个周末由会务值班台接手。尼克约到店里重谈那天，老板把旧菜单翻过来，“今天先把下雨这件事讲明白。”'],
+ relay:['两位原来没站在台上的人','周一两位同学先来还箱。小叶把周末表折好，问你要不要在新一批人上手时讲五分钟。她记得是你先替大家留了第二条路。']
+ }[x.owner];
+ if(!x.spot&&x.owner==='bai')s[0]='你没站在话筒前';
+ if(!x.spot&&x.owner==='nick')s[0]='第一个电话';
+ return [s[0],s[1],x.spot?'台前节目单上，领讲一栏是白子墨。':'台前节目单上，领讲一栏是程潇。',x.s===2?'千花给你留了下次第一排的座位。':x.m===2?'千花还在拿收房租的事笑你。':x.k===2?'俊南约了下回再打那场餐桌篮球。':x.ww===1?'宁欣发来一张账本上的小画。“这回总认得是天鹅了吧？”':'群里有人问下次能不能给最后一排也留一盏灯。']
+}
+const $=id=>document.getElementById(id),card=$('card'),sky=$('sky'),mode=$('mode');
+const txt=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const prose=s=>'<div class="prose">'+s.split('\n').filter(Boolean).map(v=>'<p>'+txt(v)+'</p>').join('')+'</div>';
+const btn=(id,t,on=false)=>'<button data-a="'+id+'"'+(on?' class="go"':'')+'>'+txt(t)+'</button>';
+const row=i=>days[Math.floor(i/2)][i%2?'pm':'am'];
+const label=i=>days[Math.floor(i/2)].day+'　'+row(i).time;
+const key='JiangDa.12.1';
+let h=[],rain=false,phase='choose',filter='bai';
+function encode(){return 'JC12-'+(rain?'R':'S')+'-'+h.join('')+'-'+(phase==='end'?'E':phase==='choose'?'C':'V')}
+function decode(t){
+ const m=/^JC12-([RS])-([012]{0,14})-([CEV])$/.exec(t.trim());if(!m)return false;
+ const a=[...m[2]].map(Number);
+ if(a.some((v,i)=>v>=row(i).options.length)||m[3]==='E'&&a.length!==14||m[3]==='V'&&!a.length||m[3]==='C'&&a.length>=14)return false;
+ h=a;rain=m[1]==='R';phase=({E:'end',V:'visible',C:'choose'})[m[3]];filter='bai';mode.value='bai';return true
+}
+function journal(){
+ let lines=h.map((v,i)=>{const a=row(i),pre=before(h.slice(0,i),rain);return [label(i)+' · '+a.place,pre,a.text,'我选择了'+a.options[v][0]+'。',result(h.slice(0,i+1),rain)].filter(Boolean).join('\n')});
+ if(phase==='end')lines.push(ending(h,rain).join('\n'));return lines.join('\n\n')
+}
+function list(){return cut(h,rain).filter(([w])=>filter==='all'||w===filter)}
+function changeMode(){filter=mode.value;if(h.length&&phase!=='choose'&&phase!=='end'){phase=filter==='ask'?'ask':filter==='bai'||!list().length?'visible':'cut'}render()}
+function render(){
+ const i=phase==='choose'?h.length:h.length-1, a=row(i);let name=a.place,head=label(i)+'　·　白子墨',body='',actions='',tools='';
+ sky.disabled=h.length>0;sky.value=rain?'rain':'sun';
+ $('daysbar').innerHTML=days.map((d,j)=>'<span class="'+(Math.floor(i/2)===j?'today':j*2<i?'done':'')+'">'+d.day+'<i></i></span>').join('');
+ if(phase==='choose'){
+  const clue=before(h,rain);body=(clue?'<p class="brief">'+txt(clue)+'</p>':'')+prose(a.text);
+  actions=a.options.map((pair,n)=>btn('pick'+n,pair[0])).join('');
+ }else if(phase==='ask'){
+  name='要换个角度看刚才那段时间吗？';head='转场　·　只给读者';actions=btn('view','看一段',true)+btn('back','这次跳过')+btn('close','以后都关');
+ }else if(phase==='cut'){
+  name='同一段时间';head=days[Math.floor(i/2)].day+'　·　仅供读者';body=list().map(([k,v])=>prose(v)).join('');actions=btn('back','回到白子墨',true)+btn('close','只跟白子墨');
+ }else if(phase==='visible'){
+  name=a.options[h[i]][0];body=prose(result(h,rain));actions=btn('go',h.length===14?'读周一尾声':'继续到'+label(i+1),true)+(mode.value!=='bai'?btn('view','回看本段场外'):'');
+ }else{
+  const [t,...e]=ending(h,rain);name=t;head='下个星期一　·　尾声';body=prose(e.join('\n'));actions=btn('new','另开一周',true)+btn('export','导出公开摘录');
+ }
+ if(h.length)tools+=btn('undo','撤回一步')+(phase!=='end'?btn('export','导出公开摘录')+btn('new','重新开始'):'');
+ card.className='card'+(phase==='cut'?' cut':'');
+ card.innerHTML='<div class="inside"><div class="tag">'+txt(head)+'</div><h2>'+txt(name)+'</h2>'+body+'</div><div class="row actions">'+actions+'</div>';
+ $('tools').innerHTML=tools;$('log').textContent=journal()||'还没有做出选择。';$('token').textContent='';$('flash').textContent='';
+ try{localStorage.setItem(key,encode())}catch(e){$('flash').textContent='当前窗口不支持自动保存，可在下方查看续读码。'}
+ if(card.getBoundingClientRect().top<0)card.scrollIntoView({block:'start'})
+}
+function act(k){
+ if(k.startsWith('pick')&&phase==='choose'){
+  const v=Number(k.slice(4));if(!Number.isInteger(v)||!row(h.length).options[v])return;
+  h.push(v);phase='visible';changeMode();return
+ }else if(k==='undo'&&h.length){h.pop();phase='choose'}
+ else if(k==='go'&&phase==='visible')phase=h.length===14?'end':'choose';
+ else if(k==='back'&&['cut','ask'].includes(phase))phase='visible';
+ else if(k==='close'){mode.value='bai';changeMode();return}
+ else if(k==='view'&&h.length&&['ask','visible'].includes(phase)&&mode.value!=='bai'){filter='all';phase='cut'}
+ else if(k==='new'){if(!confirm('清空本周记录，返回周一重新选择？'))return;h=[];phase='choose';mode.value='bai';filter='bai'}
+ else if(k==='code'){$('token').textContent=encode();return}
+ else if(k==='load'){const val=prompt('输入续读码，确认后替换这一周');if(val===null)return;if(!decode(val)){$('token').textContent='续读码不完整，当前记录仍然保留。';return}}
+ else if(k==='export'&&h.length){
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff'+journal()],{type:'text/plain;charset=utf-8'}));
+  a.href=url;a.download='散场以后-公开摘录.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);return
+ }else return;
+ render()
+}
+mode.value='bai';mode.onchange=changeMode;sky.onchange=()=>{if(!h.length)rain=sky.value==='rain';render()};
+document.addEventListener('click',e=>{const t=e.target.closest('button[data-a]');if(t)act(t.dataset.a)});
+try{decode(localStorage.getItem(key)||'')}catch(e){}
+render()
+</script>
+</body>
+</html>
