@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>楼上还留着一支麦 · 江城夜场</title>
+<style>
+:root{color-scheme:dark;--bg:#111316;--ink:#f3e9da;--dim:#c2b9ae;--gold:#ebc88c;--line:#ffffff29}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at top right,#56233365,transparent 68%),var(--bg);min-height:100svh;font:16px/1.7 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}main{max-width:780px;padding:24px clamp(16px,5vw,44px) 42px;margin:auto}header,.bar,nav{display:flex;justify-content:space-between;align-items:center;gap:.65em;flex-wrap:wrap}header{padding-bottom:15px;border-bottom:1px solid var(--line);letter-spacing:.2em;font-size:.8rem;color:var(--gold)}header b{font-weight:500;color:var(--dim);letter-spacing:.08em}.wave{display:flex;align-items:center;gap:3px;height:24px}.wave i{width:2px;background:var(--gold);height:var(--len)}h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.35;font-weight:500;letter-spacing:.05em}h1{font-size:clamp(24px,6vw,38px);margin:25px 0 6px}h2{font-size:clamp(23px,5vw,31px);margin:10px 0 20px;outline:none}small,footer,summary,pre{font-size:13px;color:var(--dim)}article{margin:20px 0;border:1px solid #b9926847;border-radius:16px;padding:clamp(17px,4vw,32px);background:#201f20;box-shadow:0 20px 48px #0002}.bar{color:var(--gold);font-size:13px;letter-spacing:.07em}p{margin:.85em 0;text-wrap:pretty}#story{font-family:"Songti SC",serif;font-size:1.09rem;line-height:1.94}button{background:none;color:var(--dim);font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:44px}button:disabled{opacity:.38;cursor:default}button:hover:not(:disabled),button:focus-visible{outline:1px solid var(--gold);color:var(--gold)}#options{display:grid;gap:10px;margin-top:26px}#options button{display:flex;align-items:center;gap:14px;text-align:left;padding:13px 14px;color:var(--ink);background:#ffffff06}#options button:before{content:attr(data-no);font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums}#options button:hover{background:#71354155}nav{justify-content:flex-start;font-size:14px}details{margin:20px 0}summary{cursor:pointer}pre{white-space:pre-wrap;word-break:break-word;line-height:1.9}footer{padding-top:1em;border-top:1px solid var(--line)}a{color:var(--gold)}
+</style>
+<main><header><span>江城 · KTV</span><div class="wave" id="wave" aria-hidden="true"></div><b>特别篇　I</b></header>
+<h1>楼上还留着一支麦</h1><small>泳馆的名片　/　零号返场　/　朋友的最后一首</small>
+<article><div class="bar"><span id="where"></span><span id="index"></span></div>
+<h2 id="title" tabindex="-1"></h2><div id="story" aria-live="polite"></div><div id="options"></div></article>
+<nav><button id="prev">退回上一步</button><button id="reset">从头开始</button><button id="save">保存本页进度</button></nav>
+<small id="notice" role="status"></small>
+<details id="notes"><summary>查看本次经过 · 含个人私事</summary><pre id="history"></pre></details>
+<footer>独立试读 · 取自 B、C、D、E 的一组分支。此页不联网，不改正式存档。进度手动保存在当前浏览器，可在下次打开时恢复。</footer>
+<nav><button id="restore">恢复进度</button><button id="clear">删除已存进度</button></nav></main>
+<script>
+function play(moves) {
+  const log=[], badges=[];
+  let i=0,card='',book=false,cost=0,arrival=null,result='',ending='',asked=false,met=false,won=false;
+  function scene(place,title,lines,options){
+    const block={place,title,lines,options}; log.push(block);
+    if (!options.length || i===moves.length) throw block;
+    const k=moves[i++]; if (!Number.isInteger(k)||k<0||k>=options.length) throw Error("选择超出范围");
+    block.answer=options[k];return k;
+  }
+  let current;
+  try {
+    const swim=scene("四月  /  游泳馆第三排","有个人敲了两下",["宁欣叫你来接她。一个短发女人从翻了一半的旧队旗下钻出来，左手戴着一块换过表带的防水表。","“我从那边走过来，你看我三回。她朝你伸了两回手，你一回都没看见。”","你看了眼池边。宁欣已经自己够到了那卷宽胶带。"],["帮她把旗挂正，问她是不是苏玫","先去接宁欣"]);
+    if(!swim){
+      met=true;
+      const take=scene("四月  /  会客室门口","她的赌注",["“你是怎么认出我的？”","去年校花榜第四。你连照片里被她挡住半个字的警示牌都记得。","“我赌你明明想留下，回头却会说是我叫你来的。”她往门边让了一步，“不喜欢就直接拒绝呀。”"],["留下，讲清彼此愿意的分寸","只聊工作，接下她的名片","说声再见，去找宁欣"]);
+      if(take<2){
+        const b=scene("当晚  /  白子墨的卧室","一张烫金名片",take?["她从卡夹里递给你的。江城KTV，VIP房，玫瑰公主。","“别在队里嚷。我还不想一晚上唱八遍队歌。”"]:["不到一分钟。她把表转回去的动作，回了家还在你眼前。","“要是哪天她真去找别人，你怎么办，小王八？”","名片被你摆在键盘边。你在脑子里给这场对话换了个结尾。这次是她求你别走，一声声叫你白少。再开灯，名片还是那四个烫金的字。","玫瑰公主。"],["把它扔进纸篓","直接锁进最下面那格"]);
+        if(!b){
+          const p=scene("当晚  /  灯还亮着","纸篓是空的",["名片沿着里面打了个转。咔。","你开电脑，输错了两次密码。第三次一个字也没敲。","……那可是去年校花榜第四的苏玫啊。"],["捡回来，压一压磕白的卡角，锁好","把纸篓倒了"]);
+          card=p?"已丢弃":"缺角";
+        } else card="平整";
+        book=true;badges.push(card==="已丢弃"?"名片已丢弃":"抽屉里有张"+card+"的卡");
+      } else badges.push("只在泳馆打过招呼");
+    } else badges.push("直接接了宁欣");
+    const locked=card==="缺角"||card==="平整";
+    const plan=scene("五月  /  周二傍晚","今天去哪里",[
+      locked?"你当时明明说过，这辈子都不会去。锁芯拧到一半，还是有点卡。":book?"你没留那张卡。倒还记得那四个字。":"宁欣来问队旗是不是挂歪了。你放大她发来的合影，发现墙上两颗钉子就没对齐。",
+      "这天你已通过另一项原有邀请取得地下入场资格。今晚的演出另订，二十分钟，120元。"
+    ],locked?["取卡去店里，拿给她看","空手去店里，卡留在家","今晚不去"]:["空手去看看节目簿","今晚不去"]);
+    const go=plan!==(locked?2:1),show=go&&locked&&!plan;
+    if(go){
+      const r=scene("周二  /  前台","“先生，想订哪个时段？”",["刷卡下楼，交了外套和手机。簿子下面一行写着“玫瑰公主”。那个玫字洇了一点。","侍应的手停在二十一点那一行。"],["预约玫瑰公主","随便问问，取机离开"]);
+      if(!r){
+        asked=true;cost+=120;badges.push("完成一次预约");
+        const line=show?(card==="缺角"?"她用指腹蹭了蹭白角。“这张摔过吧？”":"“还挺新。你每次都把它夹在哪本书里？”"):book?"“四个字，你倒记得牢。”":met?"“上回你帮了我个忙。今天换你挑歌。”":"“你坐那头就得听我唱了。你自己选。”";
+        const ask=scene("周二  /  二十一点","一首歌的时间",[line,"她摘下那块防水表压在点歌条上。她说嫌表带磕麦。"],["问她会不会看走眼",met?"请她唱带队时在车上唱过的歌":"听她唱一首旧歌"]);
+        
+        badges.push(ask?"她唱了一首旧歌":"她承认也会猜错");
+      }
+    }
+    const agree=scene("另一个周四  /  20:35","三个人的最后一首",[
+       asked?(badges.at(-1)==="她唱了一首旧歌"?"周二散场前，她哼完那句，自己先笑了。“以前司机说谁再唱一遍就下去推车。”":"那天她收起表：“有。我看人看错过，还偏偏是我最有把握的那个。”"):"那晚你没有约节目。",
+       "俊南把写着白、吴的两条胶带贴在话筒上。“十点二十我能歇十分钟。中间那句我练了一个礼拜，给我留着啊。”",
+       "世凡得在十点二十八分去赶车。今晚小包你分摊60元。"
+    ],["答应十点二十合唱","先说今晚不一定能赶上，约好下次再唱"]);
+    cost+=60;
+    const route=scene("周四  /  21:19","刚好空了一间",["今天是盲选夜。地下普通房45分钟180元。上下楼各六分钟。","世凡递给你一只耳机，“你帮我听听，这首是不是像商场关门那首？”"],["留下来听","下楼参加零号盲选"]);
+    if(!route) arrival=1340;
+    else {
+      cost+=180;
+      const perf=scene("周四  /  21:40","三枚金属环",["有人想找低声部，有人想听真正停住的那一拍，还有人想唱最后一句。隔板那边传来两声脆响。对手已经有两枚。"],["降调，空出一拍，把最后一句留给搭档","不换调，抢先唱到结尾"]);
+      won=!perf;
+      if(won){
+        const z=scene("周四  /  22:08","这次真赢了",["第三枚环掉在地上。搭档捡回来，擦干净，挂在你的号码上。","“刚才那声是他们点你。这声，算我点你的。”","免费返场从22:10唱到22:25，取机上楼还要六分钟。"],["把返场让给候补","唱到22:15，交给搭档","唱完再上楼"]);
+        arrival=[1334,1341,1351][z];
+      } else arrival=1336;
+    }
+    result=agree?"提前改约":arrival>1348?"错过合唱":arrival>1340?"迟到但唱上了":"如约唱完";
+    const missed=result==="错过合唱";
+    const clock=Math.floor(arrival/60)+":"+String(arrival%60).padStart(2,"0");
+    const lines=[route?(won?"零号赢了，名次给你留着。":"这一轮输了。搭档说，试试把尾句留给别人。"):"你陪世凡把开头练了四回。他终于忍住没笑。",agree?"“下次你挑时间。”世凡早把你那份爆米花装进了纸袋。":missed?"十点二十七，世凡给你留了三秒语音。第一秒是俊南唱错一个字。后面两秒全是笑。":arrival>1340?"俊南才唱出头一个字就给你让了半步。你赶上了后半段。":"俊南一张嘴就早了八拍。三个人笑得谁也唱不下去。"];
+    const fix=scene("地面  /  "+clock,result,lines,["下次先问俊南的休息时间，准时唱给他听","下次到了再点"]);
+    ending=missed?(fix?"两个光秃秃的麦克风":"这回给他留一拍"):agree?(fix?"日子还没定":"约好的下一首"):fix?"这次换你选歌":"胶带贴上了工牌";
+    scene("再来那晚  /  尾声",ending,[missed?(fix?"“今天就能歇八分钟，怕又唱不完。”俊南拎出给你留的饮料，“常温的在外边，你要哪个？”":"你踩准前奏把话筒递给他。他一边说别耽误上班，一边把托盘往同事怀里塞。"):agree?(fix?"世凡已经约好了梦莹。“你把时间发来，我看过训练表回你。”":"世凡头发还湿。“按你说的，我提前洗了澡。今天坐哪儿？”"):fix?"世凡把饮料瓶当麦克风，学俊南敲门。外面竟真的回敲两下。":"俊南翻过工牌，胶带边上沾了半个油手印。“今儿还贴吗？”",locked?"回家以后，最下面那格又被你拉了一下。"+(show?"你把这次带出去的卡放了回去。":"那张卡一直没离开过房间。"):book?"卡已经不在了。还记得名字。":"队旗收好边了。旧照片上那排钉子还是歪的。","本次普通消费合计 "+cost+" 元。"],[]);
+  } catch(b) { if(!b||!b.place) throw b; current=b; }
+  if(i!==moves.length) throw Error("结尾后还有动作");
+  return {current,log,badges,card,book,cost,arrival,result,ending,asked,met,won};
+}
+const el=id=>document.getElementById(id),key='jiangcheng.k26.v1';
+let path=[];
+for(const h of [3,5,15,8,21,10,6,14,24,14,6,10,18,8,5,12,4]){const i=document.createElement("i");i.style.setProperty("--len",h+"px");el("wave").append(i)}
+function para(p,t){const e=document.createElement("p");e.textContent=t;p.append(e)}
+function draw(focus=true){
+const d=play(path), v=d.current;
+el("where").textContent=v.place;el("index").textContent=v.options.length?"幕 "+String(path.length+1).padStart(2,"0"):"完";
+el("title").textContent=v.title;el("story").replaceChildren();el("options").replaceChildren();
+for(const line of v.lines)para(el("story"),line);
+v.options.forEach((label,k)=>{const b=document.createElement("button");b.dataset.no="0"+(k+1);b.textContent=label;b.onclick=()=>{path.push(k);draw()};el("options").append(b)});
+el("history").textContent=d.log.map(m=>m.place+"　"+m.title+(m.answer?"\n　"+m.answer:"")).join("\n\n")+"\n\n"+d.badges.join(" · ");
+el("notice").textContent="";el("prev").disabled=!path.length;el("reset").disabled=!path.length;
+if(focus){el("title").focus({preventScroll:true});window.scrollTo(0,0)}
+}
+el("prev").onclick=()=>{path.pop();draw()};el("reset").onclick=()=>{path=[];draw()};
+function storage(op){try{
+if(op==="save"){localStorage.setItem(key,JSON.stringify(path));el("notice").textContent="已保存本页进度。"}
+if(op==="clear"){localStorage.removeItem(key);el("notice").textContent="已删除此页保存的进度。"}
+if(op==="restore"){
+const data=JSON.parse(localStorage.getItem(key)||"null");
+if(data===null){el("notice").textContent="没有已保存的进度。";return}
+if(!Array.isArray(data)||data.length>15)throw Error();play(data);path=data;draw();el("notice").textContent="已恢复。"}
+}catch{el("notice").textContent="浏览器未允许本地存储，或进度无效。当前选择仍保留。"}}
+for(const o of ["save","clear","restore"])el(o).onclick=()=>storage(o);draw(false);
+</script></html>
