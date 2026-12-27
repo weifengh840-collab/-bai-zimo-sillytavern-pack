@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你刚才在看谁 · 江城大学</title>
+<style>
+:root{color-scheme:dark;--bg:#0c171c;--ink:#f3e9da;--dim:#b5cacc;--gold:#f7ca7c;--line:#ffffff29}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at top right,#12626580,transparent 68%),var(--bg);min-height:100svh;font:16px/1.7 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}main{max-width:780px;padding:24px clamp(16px,5vw,44px) 42px;margin:auto}header,.bar,nav{display:flex;justify-content:space-between;align-items:center;gap:.65em;flex-wrap:wrap}header{padding-bottom:15px;border-bottom:1px solid var(--line);letter-spacing:.2em;font-size:.8rem;color:var(--gold)}header b{font-weight:500;color:var(--dim);letter-spacing:.08em}.wave{display:flex;align-items:center;gap:3px;height:24px}.wave i{width:2px;background:var(--gold);height:var(--len)}h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.35;font-weight:500;letter-spacing:.05em}h1{font-size:clamp(24px,6vw,38px);margin:25px 0 6px}h2{font-size:clamp(23px,5vw,31px);margin:10px 0 20px;outline:none}small,footer,summary,pre{font-size:13px;color:var(--dim)}article{margin:20px 0;border:1px solid #b9926847;border-radius:16px;padding:clamp(17px,4vw,32px);background:#12272d;box-shadow:0 20px 48px #0002}.bar{color:var(--gold);font-size:13px;letter-spacing:.07em}p{margin:.85em 0;text-wrap:pretty}#story{font-family:"Songti SC",serif;font-size:1.09rem;line-height:1.94}button{background:none;color:var(--dim);font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:44px}button:disabled{opacity:.38;cursor:default}button:hover:not(:disabled),button:focus-visible{outline:1px solid var(--gold);color:var(--gold)}#options{display:grid;gap:10px;margin-top:26px}#options button{display:flex;align-items:center;gap:14px;text-align:left;padding:13px 14px;color:var(--ink);background:#ffffff06}#options button:before{content:attr(data-no);font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums}#options button:hover{background:#14545980}nav{justify-content:flex-start;font-size:14px}details{margin:20px 0}summary{cursor:pointer}pre{white-space:pre-wrap;word-break:break-word;line-height:1.9}footer{padding-top:1em;border-top:1px solid var(--line)}a{color:var(--gold)}
+aside{border-left:2px solid #79bdb6;padding:10px 14px;margin:12px 0;background:#86d5c80e;color:#c5e6e1;font-size:15px}.look{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#bee3db;margin:22px 0 0;gap:10px}label,input[type=checkbox]{cursor:pointer;accent-color:#f7ca7c;vertical-align:middle}label{padding:5px 0}input{width:18px;height:18px;margin:0 6px 0 0}#progress{font-variant-numeric:tabular-nums;color:var(--dim)}h1{letter-spacing:.1em}#options button{line-height:1.6}
+</style>
+<main><header><span>江城大学　·　校园纪事</span><div class="wave" id="wave" aria-hidden="true"></div><b>第 13 篇　/　J</b></header>
+<h1>你刚才在看谁</h1><small>体检日　/　运动会　/　三校赛　/　海岬镇　/　游泳邀请赛　/　文化祭</small>
+<div class="look"><label><input type="checkbox" id="other"> 同时看场外戏</label><span id="progress"></span></div><article><div class="bar"><span id="where"></span><span id="index"></span></div>
+<h2 id="title" tabindex="-1"></h2><div id="story" aria-live="polite"></div><aside id="outside" hidden></aside><div id="options"></div></article>
+<nav><button id="prev">退回上一步</button><button id="reset">从头开始</button><button id="save">保存本页进度</button></nav>
+<small id="notice" role="status"></small>
+<details id="notes"><summary>本次选择 · 仅自己可见</summary><pre id="history"></pre></details>
+<footer>独立试读 · 取自 13B–H 的固定样例。白子墨已报名三校赛，朋友认识情况沿该样例。可切换同一时刻的场外戏，白子墨只知道自己见过的事。此页不联网，不改正式存档。进度手动保存在当前浏览器，可在下次打开时恢复。</footer>
+<nav><button id="restore">恢复进度</button><button id="clear">删除已存进度</button></nav></main>
+<script>
+function play(moves){
+ const log=[];let i=0,current,score=null,call=null,late=null,seat=null;
+ function scene(place,title,lines,options,away=""){
+    const block={place,title,lines,options,away};log.push(block);
+    if(!options.length||i===moves.length)throw block;
+    const k=moves[i++];if(!Number.isInteger(k)||k<0||k>=options.length)throw Error("选择超出范围");
+    block.answer=options[k];return k;
+ }
+ try {
+ const door=scene("三月初　·　北馆","门缝里那个张字",["夏悠米已经往前走了。你只要帮她把衣架送到活动楼就行。","办公室门没关严。桌角的纸上露出一栏身高，下面只看得见一个张字。你想起了手机里那张去年的榜单。"],["在外面敲门，问缺了一只衣架的事","趁没人注意，推门进去","直接去操场，等她来交班"]);
+ const lane=scene("春季运动会　·　上午","今天没有钥匙",[
+ ["张老师揭下自己写的空白样表。你找回了撑着路牌的衣架。悠米把最后那个勾留给你打。","你刚跨进去，张老师就站了起来。你退回走廊，什么名单也没看见。夜里你还是打开了一张空表，打了第一行，又删掉。","你先到操场，撞见悠米坐着空推车滑过一段平地。她这回见着你，先问那天的事你有没有告诉别人。"][door],
+ "她站在标志桶旁向你伸出手。你低头找她要递给你的东西。","“少爷，手是给您牵的。”你报过趣味赛的替补，有人愿意换上。另一头宁欣快拔完一场河了。"],["和悠米搭档跑完","去终点给悠米喊方向","等宁欣拔河结束"],door===1?"体检日。悠米重新数完箱子请同学陪自己扭蛋。她没看见办公室里发生的事。":"体检日。林倩倩把衣服领口包了层软布，换掉磨脖子的旧版。她先给自己试了一遍。");
+ const relay=scene("运动会　·　14:12","七秒钟以前",[
+ ["肩膀一撞，你俩同时迈错了腿。重来那次，她用指尖在你手背上敲了三下。这回你跟上了。","喊左右谁也听不明白。你喊了一声卖烤肠的那边。她倒退着过线，冲你挥了挥手。","哨响，她退了两步，正撞进你怀里。你刚松手，她自己抬起脸来，“让我看看，你下巴红了没有？”你愣在原地。她笑着把一块肥皂递给你，“先替我保管奖金。”"][lane],
+ "商学院两队背心穿反了。到检录棚两分钟，走回来还要两分钟，14:17开赛。倩倩约你14:15以前去另一头挑封面。"],["送回签字联","去看倩倩没舍得删的那张","先请检录员电话核对，再赶去看照片"]);
+ const fact=scene("另一周　·　三校交流赛","你要说出谁的名字",[
+ ["你在14:16把签字联交给了程潇。她用空出来的七秒让大家听见了钉鞋声。","样片里你正笑得毫无准备。远处广播忽然停了七秒。稍后，正式更正才传过来。","检录员答应接电话。你赶到时还剩半分钟，倩倩把两张样片都推给你。"][relay],
+ "篮球东港第一，江城第二，湖西第三。看台表演江城、湖西、东港。现在三校积分是江城8、东港6、湖西4。解说第一加5，第二加3，第三加1。总分相同由解说名次决定。","你是江城主讲。搭档许棠按住你的第一稿，“你知道替补叫什么吗？”"],["拿公示单逐个核姓名和比分","采用练熟的旧稿，省下核稿时间"],["尼克准时去了客队接待处。程潇在交班本上写下白子墨的名字。","温婉瑜抽掉旧稿。尼克问能不能电话核对，检录员正忙着发令。尼克没有赶上接待开场。","尼克把省下的时间拿去给外校生找座位。程潇对他说，“这个办法是白少先想出来的。”"][relay]);
+ const pass=scene("三校交流赛　·　准备室","她盖住了半页稿",["许棠拿一张白纸盖住前半页。“还剩四十秒。你要自己讲，还是让我讲我那一边？”"],["商量好交接，把中间一段交给她","自己讲下去，留给她最后一句"]);
+ const hear=scene("三校交流赛　·　试音","谁坐在最远的台阶",["试音只剩一次。靠出口的座位空着，之前有人抱怨那边每个字都能听两次。"],["到后排听，按回声调整速度","留在台前练开头"]);
+ const items=[fact?8:10,pass?7:10,hear?7:9],v=items.reduce((a,b)=>a+b);
+ function ahead(other){
+   const delta=v-other.reduce((a,b)=>a+b);
+   if(delta!==0)return delta>0;
+   for(let j=0;j<3;j++)if(items[j]!==other[j])return items[j]>other[j];
+   throw Error("待复议");
+ }
+ const rank=ahead([9,9,9])?1:ahead([8,9,8])?2:3;
+ const totals=rank===1?[13,9,5]:rank===2?[11,11,5]:[9,11,7];
+ const notes=v===27?"解说与东港同为27，先比事实，事实项得分高的排前。":v===25?"解说与湖西同为25，事实项同分，江城靠接话胜出。":"东港解说27，湖西25。";
+ const winner=rank===1?"江城":"东港";
+ score={items,v,rank,totals,winner};
+ const away=scene("五月　·　海岬镇第一晚","那道帘子",[
+ "解说 "+items.join(" + ")+" = "+v+"，本项第"+rank+"。"+notes+" 江城、东港、湖西总分 "+totals.join(" / ")+"。"+(rank===2?"总分同分，东港解说名次更高。":"")+winner+"先谈下一站。",
+ "那天晚上，旅舍汤屋的牌子被晾错的外套遮去半个字。你明明知道女宾的方向，还是替自己想好了借口。大厅里还有倩云的两碗姜撞奶。"],["留在外面，看看是谁叫倩云","掀起外帘","回大厅，问倩云要不要去海堤"],rank===1?"赛后。尼克撤下了自己没用上的提案，改问湖西愿不愿借一张椅子的图样。":"赛后。许棠找梦莹要替补的联系方式。梦莹没给号码，自己去问那位队员愿不愿意来。");
+ call=scene("第二日　·　18:30","只能唱一句",[
+ ["“白子墨，你找我？”倩云抱着橘色脸盆站在你背后。你刚才想得那么真，她头发根本没湿。","你只看见前室。值班员请你退回去。你在大厅向带队老师解释清楚时，海堤散步的时间已经过去了。","她拿勺背替你压住没凝的那一角。散步时她说，明天那两秒，想让你敲给她听。"][away],
+ "倩云18:40开场，想请你敲第一声。安静长廊到后台三分钟。你跟千花约好18:35打电话听她试唱，练声间借到18:55。"],["先说好只有一分钟，听完一句就回去","打满十分钟，听她讲清担心的地方","留在后台陪倩云，等放完再打"]);
+ late=[false,true,false][call];
+ const medal=scene("暑期　·　邀请赛后","你猜哪一块重",[
+ ["千花同意只唱一句。18:39你赶回去，敲响了桶。她发来一条消息，“哥，这回真只有一句哦。”","18:48你才坐下。第一下是同学替你敲的。千花把你选的那一版留了下来。你赶上了最后两秒雨声。","倩云听准了你敲的第一声。18:58你才打回去。千花说，“刚刚结束啦，明天我再发你。”"][call],
+ "宁欣百米自由泳拿金牌，接力拿银牌。她把两块奖牌都放在你手里，眼睛却没睁开。“你猜。”"],["摸摸银牌背面，陪她在最后排坐十分钟","先恭喜她拿金牌，给队友让个位置"],["练声间还剩十九分钟。千花听了两个版本，自己选了留着吸气的那条，跟尼克说下回还想试一次。","尼克只来得及试一版。他把原来准备的另一条装回了包里。","千花自己把椅子挪了过去。“你把我那口气剪没了。”尼克把时间往回拨了两秒。她问他明天还来不来。"][call]);
+ seat=scene("秋季文化祭　·　16:08","九个木夹",[
+ medal?"她一手一块奖牌，低头和队友分掉剩下的薯条。你没听到她们说什么。":"“这儿有个坑。”她跟第三棒的姑娘换了银牌，怕她一直惦记那下磕碰。“今天我想当十分钟的第二。”",
+ "摊位有人可以接班，你也能亲自留守。千花16:15候场，后台单程六分钟。程潇16:14截稿，广播站单程五分钟。小薰16:16开始试听。"],["留在摊位，接过悠米的班","确认代班后去接千花的纸条","确认代班后去念楚娇薰的全名"]);
+ const back=lane===2?"宁欣忽然摊开手。“白少，我春天那份奖金呢？”":lane===1?"悠米把烤肠往你面前一递。“这次总该认得方向了吧。”":"悠米在你手背上敲了三下。你们这回没有迈错脚。";
+ const speech=scene("闭幕前　·　17:10","压轴的四分钟",[
+ ["你帮小薰接好了音箱。第一个听完整张地图的人走回来，问她能不能签个名。","千花把小纸条托给你，叮嘱你等演完才拆。你把它仔细夹进手机壳。","走廊里的人听见你念了楚娇薰三个字。她把麦接过去，这回自己讲完四十秒。"][seat],
+"程潇把致意稿递给你。名单第一行真是你的名字。18:46上台，18:50结束。倩倩答应给你留一张最好的正面照。",
+"宁欣和小薰约了客校来宾18:50试读，19:00散。她想让你先听那句还没写好的结尾。从台口去茶室要八分钟。十七点半还有演出。"],["自己把致意讲完，再赶去茶室","请程潇代念，陪宁欣去茶室","放弃演前拍照，先陪宁欣试十分钟，再去闭幕"],"前一天，尼克主动撤掉候选。唐沫兮给白写下推荐理由。“选一件他真的做成的事。自己挣来的四分钟，他一分钟也舍不得少站。”");
+ scene("闭幕以后　·　还木夹的那天",["你听到最顺的那一遍","我想先说给你听","照片少了一张"][speech],[
+ ["你站在台上，看到中间空了两张椅子。18:58茶室里，宁欣把稿纸抽了回来。“你来啦。我给你留了最顺的那一遍。”","她第一次把那句‘您明天还来不来’念错了，整个人笑倒在桌子上。台上传来程潇代念的声音。宁欣抬起头，“你把最后一句写给我啦？”","你没赶上那张照片。试稿时她把纸折了两次才肯先念给你听。台下真正响起掌声时，你知道她会在哪个字前面笑。"][speech],seat===1?"千花演后打开的那张纸写着‘别问第几，先问我想吃什么’。你后来还给她留了一包焦糖小饼。"+back:back,
+ "两天后还木夹，桌边给你空了一个位置。小薰指指中间。“你这回从哪家听起？”"],[],["茶室里，宁欣第一次把那句‘您明天还来不来’念错，笑到弯腰。尼克没改她的稿子。“就留这一句。像你自己在问。”","尼克在门口看见白先到了，把笔收回去，找湖西的领队谈借展。那四分钟他也拿不回来了。","倩倩给尼克看舞台侧拍。台下没来得及站进合照的人正朝镜头挥手。他笑了，“这一张也给他留着吧。”"][speech])
+ }catch(b){if(!b||!b.place)throw b;current=b}
+ if(i!==moves.length)throw Error("结尾后还有动作");
+ return {log,current,score,call,late,seat};
+}
+const el=id=>document.getElementById(id),key='jiangcheng.meet13.v1';
+let path=[];
+for(const h of [3,5,15,8,21,10,6,14,24,14,6,10,18,8,5,12,4]){const i=document.createElement("i");i.style.setProperty("--len",h+"px");el("wave").append(i)}
+function para(p,t){const e=document.createElement("p");e.textContent=t;p.append(e)}
+function draw(focus=true){
+const d=play(path), v=d.current;
+el("progress").textContent=path.length+" / 11 次选择";
+el("outside").hidden=!(el("other").checked&&v.away);el("outside").textContent=el("outside").hidden?"":"〔场外〕"+v.away;
+el("where").textContent=v.place;el("index").textContent=v.options.length?"幕 "+String(path.length+1).padStart(2,"0"):"完";
+el("title").textContent=v.title;el("story").replaceChildren();el("options").replaceChildren();
+for(const line of v.lines)para(el("story"),line);
+v.options.forEach((label,k)=>{const b=document.createElement("button");b.dataset.no="0"+(k+1);b.textContent=label;b.onclick=()=>{path.push(k);draw()};el("options").append(b)});
+el("history").textContent=d.log.map(m=>m.place+"　"+m.title+(m.answer?"\n　"+m.answer:"")).join("\n\n");
+el("notice").textContent="";el("prev").disabled=!path.length;el("reset").disabled=!path.length;
+if(focus){el("title").focus({preventScroll:true});window.scrollTo(0,0)}
+}
+el("other").onchange=()=>draw(false);
+el("prev").onclick=()=>{path.pop();draw()};el("reset").onclick=()=>{path=[];draw()};
+function storage(op){try{
+if(op==="save"){localStorage.setItem(key,JSON.stringify(path));el("notice").textContent="已保存本页进度。"}
+if(op==="clear"){localStorage.removeItem(key);el("notice").textContent="已删除此页保存的进度。"}
+if(op==="restore"){
+const data=JSON.parse(localStorage.getItem(key)||"null");
+if(data===null){el("notice").textContent="没有已保存的进度。";return}
+if(!Array.isArray(data)||data.length>11)throw Error();play(data);path=data;draw();el("notice").textContent="已恢复。"}
+}catch{el("notice").textContent="浏览器未允许本地存储，或进度无效。当前选择仍保留。"}}
+for(const o of ["save","clear","restore"])el(o).onclick=()=>storage(o);draw(false);
+</script></html>
