@@ -9,6 +9,7 @@
 6. `白子墨-补完顺序与进度.md` — 作者工作清单，只管创作进度，不要加载为游戏经历。
 7. `expansion-drafts/four-routes.md` — 《四个约定》四女主主动事件扩展包总入口（§244登记）：44场880候选为候选事件库、非已发生，阶段数值只交主线裁定；BQH线按§243千花离间种子衔接。离线试演页`expansion-drafts/four-routes.html`与独立世界书`expansion-drafts/four-routes.json`标注试演未实测，世界书单独导入、不替换v8。按需选场喂，不要整包当经历加载。[逐场审校及全剧优先顺序](./expansion-drafts/four-routes-review.md)供作者看。旧月度指令连同 02A、03A 使用，涉及黑老师的知情按 §226，阶段数值依 §236。
 8. [每日主线与第一视角](./expansion-drafts/daily-spine.md) · [逐日表](./expansion-drafts/daily-calendar.md) · [幕间](./expansion-drafts/daily-pov.md)。新互动档默认每天走主支两线，加读 [daily-main.txt](./expansion-drafts/daily-main.txt)，每次只取当日行及实际成立的镜头。493 天是排期提案，原章优先，旧存档不追填。
+9. [第四条泳道](./expansion-drafts/fourth-lane.md)与[她们先去找谁](./expansion-drafts/three-choices.md) · 宁欣 23 段、千花 8 段、倩云 5 段、悠米 5 段。§247 已补记两人能合体，宁欣事先知情、亲眼见证、作出选择，之后仍可分开。N17–20 是一次连续事件，详细演法与日期为试写。按逐日表末栏取当日段，不整包当成已发生的经历。
 
 **D01-NICK-01（§247 正文定稿）**：2月23日上午先演[D01-NICK-01《尼克初登场白家》](./江城大学-18-给你留了第一排.md#d01-nick-01)。初登场、扶稳悠米、千花答应见面礼、两种饮品及客房安顿为同一次固定事件。千花独处及其他人物的内心信息仅属可选读者幕间；未观看时世界照常发生，不改变白子墨所知，不自动加值或升阶段。旧开局只保留欢迎卡与校园后续，不重复演出。
 

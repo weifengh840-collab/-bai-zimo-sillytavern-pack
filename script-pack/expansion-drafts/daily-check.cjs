@@ -32,8 +32,29 @@ for(const block of pov.split(/(?=<a id="V)/).slice(1)){
 }
 assert.equal(memo.size,35);assert.equal(people.size,13);
 for(const n of ['张宁欣','白千花','蔡倩云','夏悠米'])assert.equal(people.get(n),['白千花','夏悠米'].includes(n)?7:6);
+const storyFiles=['fourth-lane.md','three-choices.md'];
+const scenes=new Map();
+const sceneRefs=t=>[...t.matchAll(/\]\(\.\/(?:fourth-lane|three-choices)\.md#([NT]\d\d)\)/g)].map(m=>m[1]);
+for(const file of storyFiles){
+ const group=file===storyFiles[0]?'N':'T';
+ const blocks=read(file).split(/(?=<a id="[NT]\d\d">)/).slice(1);
+ assert.equal(blocks.length,group==='N'?23:18);
+ blocks.forEach((block,index)=>{
+  const code=group+String(index+1).padStart(2,'0');
+  assert(block.startsWith('<a id="'+code+'"></a>'));
+  const d=block.match(/\[D\d{3}\]\(\.\/daily-calendar\.md#(D\d{3})\)/)[1];
+  assert(byId.get(d).line.includes('['+code+'](./'+file+'#'+code+')'),code);
+  assert(!scenes.has(code));scenes.set(code,block.split('\n').slice(2).join('\n').trim());
+ });
+}
+assert.equal(sceneRefs(cal).length,41);
+assert.deepEqual(sceneRefs(byId.get('D385').line),['N17','N18','N19','N20']);
+assert(scenes.get('N16').includes('还能分开')&&scenes.get('N18').includes('亲眼看一次'));
+assert(scenes.get('N19').includes('亲口')||scenes.get('N19').includes('我愿意做'));
+assert(scenes.get('N20').includes('恢复两人'));
 const files={'daily-calendar.md':cal,'daily-pov.md':pov,'daily-spine.md':intro,'daily-main.txt':rules,'daily-check.cjs':read('daily-check.cjs')};
-for(const file of ['daily-calendar.md','daily-pov.md','daily-spine.md']){
+for(const name of storyFiles)files[name]=read(name);
+for(const file of ['daily-calendar.md','daily-pov.md','daily-spine.md',...storyFiles]){
  const ids=[...files[file].matchAll(/<a id="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,file);
  for(const m of files[file].matchAll(/\]\(([^)]+)\)/g)){
   const [raw,key]=m[1].split('#');if(raw.startsWith('../')||raw.startsWith('./TMX-')){
@@ -48,19 +69,31 @@ for(const file of ['daily-calendar.md','daily-pov.md','daily-spine.md']){
  }
 }
 for(const [n,t] of [[49,'20点封票'],[80,'18点收机'],[81,'01:17'],[91,'45'],[114,'骨折'],[122,'H04'],[213,'早到十分钟'],[326,'同行'],[357,'情人节'],[372,'生日'],[379,'90'],[386,'135'],[387,'报告'],[493,'俊南']])assert(byId.get(num(n)).line.includes(t),n+' '+t);
-function extract(id,include=false){
+function extract(id,include=false,detail=false){
  const day=byId.get(id);assert(day,'用法 node daily-check.cjs D122 [--voices]');
  const [src,main,side,alt]=day.fields;
  const out=['仅供主持，不直接发给玩家。先核本档，缺条件只用替代结果。',day.iso+' · '+src.split('</a>').at(-1),day.week,'当日主线　'+main,'同步支线　'+side,'缺席与边界　'+alt];
+ if(detail)for(const key of sceneRefs(day.line)){
+  const scene=scenes.get(key);assert(scene);
+  out.push(include?scene:scene.replace(/^\*\*第一视角[^\n]*(?:\n\n|$)/gm,''));
+ }
  if(include)for(const k of refs(day.line)){assert(memo.has(k));out.push(memo.get(k))}
  return out.join('\n\n')
 }
 for(const id of byId.keys()){
  const txt=extract(id),extra=extract(id,true);
+ const detailed=extract(id,false,true),both=extract(id,true,true);
+ assert(detailed.startsWith(txt)&&both.startsWith(txt));
+ assert(!detailed.includes('**第一视角'));
+ assert.equal(detailed!==txt,sceneRefs(byId.get(id).line).length>0);
  assert(extra.startsWith(txt)&&!txt.includes('**取镜**'));assert.equal(extra!==txt,refs(byId.get(id).line).length>0)
 }
 assert.equal((extract('D049',true).match(/\*\*取镜\*\*/g)||[]).length,2);
 assert.equal((extract('D001',true).match(/\*\*取镜\*\*/g)||[]).length,3);
 assert(extract('D001').includes('D01-NICK-01') && rules.includes('D01-NICK-01'));
-if(process.argv[2])console.log(extract(process.argv[2].toUpperCase(),process.argv.includes('--voices')));
-else console.log('通过 · 493 天双线、71 周、13 人 35 段第一人称、跨日引用、关键日与提取开关。未测试实际模型。');
+assert(extract('D385',true,true).includes('**第一视角 · 宁欣**'));
+assert(!extract('D385',false,true).includes('我竟然怕有一个人回不来了'));
+assert(!extract('D384',false,true).includes('白砖空了'));
+assert(!extract('D385',false,false).includes('白砖空了'));
+if(process.argv[2])console.log(extract(process.argv[2].toUpperCase(),process.argv.includes('--voices'),process.argv.includes('--scenes')));
+else console.log('通过 · 493 天双线、71 周、13 人 35 段第一人称、41 段续场、跨日引用、关键日与提取开关。未测试实际模型。');
