@@ -53,6 +53,7 @@ assert(scenes.get('N16').includes('还能分开')&&scenes.get('N18').includes('�
 assert(scenes.get('N19').includes('亲口')||scenes.get('N19').includes('我愿意做'));
 assert(scenes.get('N20').includes('恢复两人'));
 const files={'daily-calendar.md':cal,'daily-pov.md':pov,'daily-spine.md':intro,'daily-main.txt':rules,'daily-check.cjs':read('daily-check.cjs')};
+files['route-pacing.md']=read('route-pacing.md');
 for(const name of storyFiles)files[name]=read(name);
 for(const file of ['daily-calendar.md','daily-pov.md','daily-spine.md',...storyFiles]){
  const ids=[...files[file].matchAll(/<a id="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,file);
@@ -97,18 +98,59 @@ assert(!extract('D384',false,true).includes('白砖空了'));
 assert(!extract('D385',false,false).includes('白砖空了'));
 // 独立原稿没有日号。显式选读才读取文件，原样输出，禁止混入按日提取。
 const args=process.argv.slice(2);
-if(args.includes('--cqy-lesson')){
+const fixed=new Map([
+ ['--cqy-lesson','倩云私人课'],['--cqy-lesson2','倩云私人课第二课'],
+ ['--cqy-ny','倩云百老汇篇'],['--cqy-lv','倩云拉斯维加斯之夜'],['--cqy-english','倩云学英语']
+]);
+// 长线只给新档导演提示，不自动带出小说旧镜头。职业、家庭等无冲突行动照常。
+function longDay(id,forDay){
+ const day=byId.get(id);assert(day,'用法 node daily-check.cjs D355 --long');
+ const [,base,parallel,limit]=day.fields;
+ const replace={
+  D049:'20点封票。依固定原稿计票，千花尚不知原因',
+  D168:'蔡母核退件中的外套与毛线。鞋的去向按 §207，已经归还则另走',
+  D180:'核实编舞评定交接，取圆子。只答复听伴奏的邀请',
+  D184:'倩云结束行程，约白下回听完录音',
+  D222:'悠米与白补吃早餐。她可为自己留票，别替她说出旧版告白',
+  D223:'倩云给白留一边耳机，自己说明已有安排',
+  D245:'三人工作餐，倩云介绍黑老师',
+  D261:'蔡家问谁来听公演',
+  D298:'倩云在图书馆学英语，白带来两杯冰美式'
+ };
+ const second={D168:'蔡倩云 · 只核真实收到的衣物',D239:'蔡倩云 · 出行前交票或由持票人自行取票',D240:'蔡倩云 · 听众按事前约定入场，无约不代排'};
+ const text=[day.iso+' · 仅供长线主持，不是玩家存档。','当日主线　'+(replace[id]||base),'同步支线　'+(second[id]||parallel)];
+ if(!replace[id])text.push('缺席与边界　'+limit);
+ text.push(forDay(id));
+ return text.join('\n\n')
+}
+if(args.includes('--long')){
+ assert(args.length===2&&args[1]==='--long','长线与旧镜头分开，单独使用 D355 --long');
+ const {forDay}=require('./route-check.cjs');
+ console.log(longDay(args[0].toUpperCase(),forDay));
+}
+else if(args.some(x=>fixed.has(x))){
  if(args.length!==1){
-  console.error('请单独使用 node daily-check.cjs --cqy-lesson。私人课未排日号。');
+  console.error('请单独使用一个原稿参数。');
   process.exitCode=1;
  }else{
-  const source=path.join(__dirname,'..','supplement','倩云私人课-原文.md');
+  const source=path.join(__dirname,'..','supplement',fixed.get(args[0])+'-原文.md');
   if(fs.existsSync(source))process.stdout.write(fs.readFileSync(source));
   else{
-   console.error('缺少 supplement/倩云私人课-原文.md，不能用摘要替代。');
+   console.error('缺少 '+path.basename(source)+'，不能用摘要替代。');
    process.exitCode=1;
   }
  }
 }
 else if(args[0])console.log(extract(args[0].toUpperCase(),args.includes('--voices'),args.includes('--scenes')));
-else console.log('通过 · 493 天双线、71 周、13 人 35 段第一人称、41 段续场、跨日引用、关键日与提取开关。未测试实际模型。');
+else {
+ const {forDay}=require('./route-check.cjs');
+ for(const id of byId.keys())assert(longDay(id,forDay).includes('当日主线'));
+ assert(!longDay('D168',forDay).includes('核鞋盒交还'));
+ assert(!longDay('D180',forDay).includes('T13'));
+ assert(!longDay('D184',forDay).includes('她真正选择'));
+ assert(!longDay('D223',forDay).includes('承认男友'));
+ assert(!longDay('D298',forDay).includes('谈到录音哪一秒'));
+ assert(longDay('D344',forDay).includes('T13'));
+ assert(longDay('D366',forDay).includes('V184'));
+ console.log('通过 · 493 天双线与长线取稿、71 周、13 人 35 段第一人称、41 段续场、跨日引用、关键日与提取开关。未测试实际模型。');
+}
