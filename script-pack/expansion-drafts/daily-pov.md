@@ -6,6 +6,8 @@
 
 白千花　[两只蝴蝶结](./daily-pov.md#V001c) · [两秒钟](./daily-pov.md#V032) · [她还想再跳一遍](./daily-pov.md#V042) · [先别进来](./daily-pov.md#V044) · [卷过头了](./daily-pov.md#V049) · [两只手](./daily-pov.md#V105) · [我也要一个晚上](./daily-pov.md#V265)
 
+**蔡倩云 · 独立支线**　[私人课原文](../supplement/倩云私人课-原文.md)可按她的视角整篇选读。保留原叙述人称，不压成短卡。单独阅读不推进游戏，未排定的后续课留空。
+
 蔡倩云　[再来一次](./daily-pov.md#V080) · [墙边那个插座](./daily-pov.md#V081) · [后半句话](./daily-pov.md#V122) · [椅子转过去](./daily-pov.md#V125) · [这次换你问](./daily-pov.md#V180) · [车上那通电话](./daily-pov.md#V184)
 
 张宁欣　[空出来的两小时](./daily-pov.md#V064) · [第三稿](./daily-pov.md#V078) · [白边](./daily-pov.md#V175) · [袖口](./daily-pov.md#V191) · [池边的条件](./daily-pov.md#V381) · [坐哪边](./daily-pov.md#V406)

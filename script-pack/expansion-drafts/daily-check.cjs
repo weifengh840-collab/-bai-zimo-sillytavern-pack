@@ -95,5 +95,20 @@ assert(extract('D385',true,true).includes('**第一视角 · 宁欣**'));
 assert(!extract('D385',false,true).includes('我竟然怕有一个人回不来了'));
 assert(!extract('D384',false,true).includes('白砖空了'));
 assert(!extract('D385',false,false).includes('白砖空了'));
-if(process.argv[2])console.log(extract(process.argv[2].toUpperCase(),process.argv.includes('--voices'),process.argv.includes('--scenes')));
+// 独立原稿没有日号。显式选读才读取文件，原样输出，禁止混入按日提取。
+const args=process.argv.slice(2);
+if(args.includes('--cqy-lesson')){
+ if(args.length!==1){
+  console.error('请单独使用 node daily-check.cjs --cqy-lesson。私人课未排日号。');
+  process.exitCode=1;
+ }else{
+  const source=path.join(__dirname,'..','supplement','倩云私人课-原文.md');
+  if(fs.existsSync(source))process.stdout.write(fs.readFileSync(source));
+  else{
+   console.error('缺少 supplement/倩云私人课-原文.md，不能用摘要替代。');
+   process.exitCode=1;
+  }
+ }
+}
+else if(args[0])console.log(extract(args[0].toUpperCase(),args.includes('--voices'),args.includes('--scenes')));
 else console.log('通过 · 493 天双线、71 周、13 人 35 段第一人称、41 段续场、跨日引用、关键日与提取开关。未测试实际模型。');
