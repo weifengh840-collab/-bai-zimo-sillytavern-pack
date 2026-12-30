@@ -1,0 +1,66 @@
+// 纯文本校验、按日取稿。资料只交给主持人，工具不会生成对话或写入存档。
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
+const cal=read('daily-calendar.md'),pov=read('daily-pov.md'),intro=read('daily-spine.md'),rules=read('daily-main.txt');
+const byId=new Map(),memo=new Map(),weeks=new Map(),people=new Map();
+const refs=t=>[...t.matchAll(/daily-pov\.md#(V\d{3}[bc]?)/g)].map(m=>m[1]);
+const num=i=>'D'+String(i).padStart(3,'0');
+let week;
+for(const line of cal.split('\n')){
+ if(line.startsWith('**W'))week=line;
+ const m=line.match(/<a id="(D\d{3})"><\/a>(D\d{3})　(\d\d-\d\d)/);
+ if(!m)continue;
+ const [_,id,label,date]=m,i=byId.size+1,iso=new Date(Date.UTC(2026,1,22+i)).toISOString().slice(0,10);
+ assert.equal(id,num(i));assert.equal(label,id);assert.equal(date,iso.slice(5),id);
+ assert(week?.startsWith('**W'+String(Math.ceil(i/7)).padStart(2,'0')+'　'),id);
+ const fields=line.split('|').slice(1,-1).map(f=>f.trim());
+ assert.equal(fields.length,5,id);assert(fields.every(Boolean));assert(fields[2].includes(' · '));
+ assert.equal(fields[0].includes('提案'),i>326);
+ weeks.set(week.split('　')[0],week);byId.set(id,{id,line,week,iso,fields});
+}
+assert.equal(byId.size,493);assert.equal(weeks.size,71);
+for(const block of pov.split(/(?=<a id="V)/).slice(1)){
+ const key=block.match(/^<a id="(V\d{3}[bc]?)"/)[1],name=block.match(/^## (.*?)｜/m)[1];
+ assert(!memo.has(key),key);
+ const day=byId.get('D'+key.slice(1,4));assert(day&&refs(day.line).includes(key),key);
+ const target=block.match(/\*\*下一处核对\*\*　\[(D\d{3})\]/)[1];
+ assert(target>day.id&&byId.has(target),key);
+ assert(block.includes(day.iso)&&block.includes('**实况与替换**')&&/^> .{30,}/m.test(block));
+ memo.set(key,block.split('\n').slice(2).join('\n').trim());
+ people.set(name,(people.get(name)||0)+1)
+}
+assert.equal(memo.size,35);assert.equal(people.size,13);
+for(const n of ['张宁欣','白千花','蔡倩云','夏悠米'])assert.equal(people.get(n),['白千花','夏悠米'].includes(n)?7:6);
+const files={'daily-calendar.md':cal,'daily-pov.md':pov,'daily-spine.md':intro,'daily-main.txt':rules,'daily-check.cjs':read('daily-check.cjs')};
+for(const file of ['daily-calendar.md','daily-pov.md','daily-spine.md']){
+ const ids=[...files[file].matchAll(/<a id="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,file);
+ for(const m of files[file].matchAll(/\]\(([^)]+)\)/g)){
+  const [raw,key]=m[1].split('#');if(raw.startsWith('../')||raw.startsWith('./TMX-')){
+   if(fs.existsSync(path.join(__dirname,'..','README.md'))){
+    const target=read(raw);
+    if(key)assert(target.includes('id="'+key+'"'),m[1]);
+   }
+   continue;
+  }
+  const dst=files[raw.replace(/^\.\//,'')||file];assert(dst,m[1]);
+  if(key)assert(dst.includes('id="'+key+'"'),m[1])
+ }
+}
+for(const [n,t] of [[49,'20点封票'],[80,'18点收机'],[81,'01:17'],[91,'45'],[114,'骨折'],[122,'H04'],[213,'早到十分钟'],[326,'同行'],[357,'情人节'],[372,'生日'],[379,'90'],[386,'135'],[387,'报告'],[493,'俊南']])assert(byId.get(num(n)).line.includes(t),n+' '+t);
+function extract(id,include=false){
+ const day=byId.get(id);assert(day,'用法 node daily-check.cjs D122 [--voices]');
+ const [src,main,side,alt]=day.fields;
+ const out=['仅供主持，不直接发给玩家。先核本档，缺条件只用替代结果。',day.iso+' · '+src.split('</a>').at(-1),day.week,'当日主线　'+main,'同步支线　'+side,'缺席与边界　'+alt];
+ if(include)for(const k of refs(day.line)){assert(memo.has(k));out.push(memo.get(k))}
+ return out.join('\n\n')
+}
+for(const id of byId.keys()){
+ const txt=extract(id),extra=extract(id,true);
+ assert(extra.startsWith(txt)&&!txt.includes('**取镜**'));assert.equal(extra!==txt,refs(byId.get(id).line).length>0)
+}
+assert.equal((extract('D049',true).match(/\*\*取镜\*\*/g)||[]).length,2);
+assert.equal((extract('D001',true).match(/\*\*取镜\*\*/g)||[]).length,3);
+assert(extract('D001').includes('D01-NICK-01') && rules.includes('D01-NICK-01'));
+if(process.argv[2])console.log(extract(process.argv[2].toUpperCase(),process.argv.includes('--voices')));
+else console.log('通过 · 493 天双线、71 周、13 人 35 段第一人称、跨日引用、关键日与提取开关。未测试实际模型。');
