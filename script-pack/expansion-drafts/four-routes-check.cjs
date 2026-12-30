@@ -56,8 +56,6 @@ assert.equal(keys.size,880);
 for(let k in files){let b=nodes.nav.children.find(e=>e.dataset.k===k);b.click();assert.equal(run('current.k'),k);nodes.q.value=k+'-D11-E20';nodes.q.oninput();assert.equal(nodes.list.children.length,1);nodes.list.children[0].click();assert.equal(run('current.id'),k+'-D11')}
 for(let f of ['known','reply','hidden']){let e=find('memo-'+f);e.value='qa-'+f;e.oninput()}
 assert(run('promptFor(current)').includes('qa-hidden'));nodes.mode.click();assert(!find('memo-hidden')&&!v.txt.includes('qa-hidden'));
-const again=start();assert.equal(again('log["XYM-D11"].known'),'qa-known');assert.equal(again('validate(JSON.parse(asJSON()))["XYM-D11"].hidden'),'qa-hidden');
-assert.throws(()=>again('validate({format:key, notes:{other:{}}})'));assert.throws(()=>again('validate({format:key,notes:{"XYM-D01":{reply:1}}})'));
 for(let f of [...Object.keys(files).map(k=>k+'-events.md'),'four-routes.md']){
  let body=read(f);for(let m of body.matchAll(/\]\(([^)]*)\)/g)){
  let [file,section]=m[1].split('#');if(file&&!file.startsWith('./'))continue;
@@ -74,3 +72,68 @@ for(const [i,c] of cards.entries()){
  c.ee.forEach((t,j)=>assert(x.content.includes('E'+String(j+1).padStart(2,'0')+' '+t.split(/ · |：|（/)[0])));
 }
 console.log('OK · 44 worldbook keys, scene text & 880 follow-up titles');
+const audit=read('four-routes-review.md');
+for(let [i,c] of cards.entries()){
+ const {id,k}=c;
+ assert(audit.includes('['+id+'](./'+k+'-events.md#'+id+')'));
+ for(let key of ['light','origin','gate2','turn','keep']){
+  const str=c[key];assert(str.length>5&&files[k].includes(str)&&book[i].content.includes(str),id+' '+key)
+ }
+ run('host=false;go(find("'+id+'"))');
+ assert(!v.txt.includes(c.turn)&&!v.txt.includes(c.gate2)&&!find('reprise'));
+ nodes.mode.click();
+ const buttons=v.all.filter(e=>e.dataset.route),copy=v.all.find(e=>e.className==='solid'&&e.tag==='button');
+ assert.equal(buttons.length,4);
+ assert(!find('reprise').txt.includes(c.turn));
+ for(let b of buttons){
+  b.click();copy.click();
+  const m=b.dataset.route,raw=box.copy;
+  assert(raw.includes(find('reprise').txt),id+' '+m);
+  assert.equal(raw.includes(c.turn),['heard','behind'].includes(m));
+  assert.equal(raw.includes(c.keep),m==='other');
+  assert.equal(raw.includes(c.light),m==='wait');
+  if(m==='behind')assert(raw.includes('仅后台'));
+  if(m==='heard')assert(raw.includes('实际看到'));
+ }
+ find('deriv').all.find(e=>e.tag==='button').click();copy.click();
+ assert(!box.copy.includes(c.turn)&&!box.copy.includes(c.keep));
+ buttons[1].click();copy.click();assert(!box.copy.includes('本次只试演衍生'));
+ run('go(current)');assert(!find('reprise').txt.includes(c.turn));
+}
+const check=(id,...words)=>{let c=cards.find(c=>c.id===id);for(const w of words)assert(JSON.stringify(c).includes(w),id+' '+w)};
+check('ZNX-D04','黑泳帽','银灰队标');
+check('ZNX-D11','9 月 8 日','馄饨');
+check('BQH-D02','子墨学长','两秒');
+check('BQH-D04','子墨哥哥','舞步');
+check('BQH-D05','周日','19:16–19:47','2817','2816','431');
+check('BQH-D07','白正霆不在席');
+check('CQY-D06','01:17','艺术楼','插座');
+check('CQY-D08','17:58','还餐盒','尼克本人五次均未进病房');
+check('XYM-D08','白亲自接她下班','早到了十分钟','交接单');
+check('XYM-D09','第八天');
+check('XYM-D10','独立','补签');
+assert(!/白泳帽|枕边充电线|共享五感/.test(JSON.stringify(cards)));
+console.log('OK · 176 callback states, no premature reveal of the selected passage, 44 scene resets, continuity markers');
+const again=start();assert.equal(again('log["XYM-D11"].known'),'qa-known');assert.equal(again('validate(JSON.parse(asJSON()))["XYM-D11"].hidden'),'qa-hidden');
+assert.throws(()=>again('validate({format:key, notes:{other:{}}})'));assert.throws(()=>again('validate({format:key,notes:{"XYM-D01":{reply:1}}})'));
+// 从完整仓库运行时，顺带检查上层主持文件。单独下载四线试演时仍可检查本包。
+if(fs.existsSync(path.join(__dirname,'../江城大学-02-知情常驻指令.txt'))){
+ const rules=read('../江城大学-02-知情常驻指令.txt');
+ for(const s of ['§226','感官不同步','不带回试玩'])assert(rules.includes(s));
+ const docs=['../江城大学-03-过渡剧情常驻指令.txt','../江城大学-03-推进与结算手册.md','../江城大学-03-主线衔接表.md'];
+ for(const f of docs){
+  const t=read(f);
+  for(const n of [45,90,135,150])assert(t.includes(String(n)),f+' '+n);
+  assert(!/30门|60门|30、60、90|30→60→90/.test(t),f)
+ }
+ const totals=read(docs[1]).split('|示例存档，一阶段|')[1].split('\n\n')[0].trim().split('\n');
+ let running=Number(totals.shift().split('|')[1]);
+ for(let l of totals){const [,name,step,total]=l.split('|');running+=Number(step);assert.equal(running,Number(total),name)}
+ assert.equal(running,51);
+ const v8='../../worldbook/白子墨_世界书_v8.json';
+ if(fs.existsSync(path.join(__dirname,v8))){
+  const base=JSON.parse(read(v8)).entries;
+  assert(base[33].content.includes('45、90、135'));assert(base[89].content.includes('135与150'));
+ }
+ console.log('OK · 02A knowledge, 03A/C/D gates, example arithmetic & available v8 entries');
+}
