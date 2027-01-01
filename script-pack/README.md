@@ -2,6 +2,8 @@
 
 [四女主 493 天长线试排与核查](./expansion-drafts/route-pacing.md)　选用长线新档时先查冲突日。附 [夏悠米《她自己领回的封套》](./expansion-drafts/Y09.md)、[蔡倩云《一个人的试映》](./expansion-drafts/Q34.md)、[夏悠米《今天别替我喊停》](./expansion-drafts/Y33.md)。导演资料，不自动并入正典或旧档。
 
+**KTV 牌室篇**　[《赌神，轮到你了》收录目录](./expansion-drafts/ktv-cards/README.md) · [蔡倩云《你演得真好》](./expansion-drafts/ktv-cards/白子墨-你演得真好-双夜修订稿.md) · [《第六张照片》](./expansion-drafts/ktv-cards/第六张照片.md) · [离线合读版](./expansion-drafts/ktv-cards/白子墨-赌神轮到你了-双夜合读版.html)。承接 KTV A、C、H。19 场小说、13 段分歧、7 段可选幕间。按档取场，互动时先读[主持指令](./expansion-drafts/ktv-cards/主持指令.txt)。正典仍为 247 节，旧档不追填。
+
 ## 文件（按喂入顺序）
 1. `02-完整摘要.md` — 全剧摘要与状态总览，先喂建立全局观。
 2. `01-正典全文-247节.md` — 正典全文 §§1–247，最高权威，后节覆盖前节冲突（如 §164 覆盖旧年级表、§176 覆盖倩倩晋升版）。仓库里 203–246 节旧版文件已作废，不要喂；只喂 247 节版。
