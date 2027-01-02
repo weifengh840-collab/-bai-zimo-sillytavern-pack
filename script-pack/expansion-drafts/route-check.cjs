@@ -92,10 +92,10 @@ for(const [name,first] of Object.entries(expected)){
  assert(source.includes('|'+counts.join('|')+'|'));
  stats.push(name+' '+counts.join(' '));
 }
-assert.equal(lines.filter(usable).length,97);
-assert.equal(lines.filter(r=>r[2]==='纲').length,15);
-assert.equal(lines.filter(r=>r[2]==='新').length,12);
-assert.equal(remaining,19);
+assert.equal(lines.filter(usable).length,104);
+assert.equal(lines.filter(r=>r[2]==='纲').length,11);
+assert.equal(lines.filter(r=>r[2]==='新').length,9);
+assert.equal(remaining,12);
 const anchors=new Map();
 for(const m of source.matchAll(/\]\(([^)]+)\)/g)){
  const [file,key]=m[1].split('#');
@@ -105,7 +105,7 @@ for(const m of source.matchAll(/\]\(([^)]+)\)/g)){
 const sequence=ids=>ids.slice(1).forEach((id,i)=>assert(dayOf(id)>dayOf(ids[i]),id));
 sequence(['B31','Q31','Z31','Y31']);
 sequence(['B41','Q41','Z41','Y41']);
-sequence(['Q13','Q15','Q25','Q27','Q28','Q29','Q31','Q34','Q41']);
+sequence(['Q13','Q15','Q25','Q27','Q28','Q29','Q31','Q32','Q33','Q34','Q35','Q41','Q42','Q43','Q44','Q45']);
 sequence(['Y09','Y11','Y21','Y31','Y33','Y41','Y42','Y43','Y44','Y45']);
 sequence(['Z211','Z212','Z31','Z32','Z34','Z41']);
 assert.equal(lines.filter(t=>t[0][0]==='Z'&&t[3].includes('N17')).length,1);
@@ -146,6 +146,11 @@ assert(forDay('D385').includes('N17'));
 assert(!forDay('D384').includes('N17'));
 assert(!forDay('D418').includes('电影里的丈夫'));
 assert(forDay('D355').includes('Q34'));
+for(const [id,day] of Object.entries({Q32:'D346',Q33:'D351',Q35:'D362',Q42:'D394',Q43:'D417',Q44:'D445',Q45:'D479'})){
+ assert.equal(dayOf(id),day);
+ assert(forDay(day).includes(id));
+}
+for(const [day,id] of [['D399','Q42'],['D418','Q43'],['D448','Q44']])assert(forDay(day).includes(id));
 assert(forDay('D418').includes('Y33'));
 for(const [id,day] of Object.entries({Y42:'D460',Y43:'D469',Y44:'D481',Y45:'D488'})){
  assert.equal(dayOf(id),day);
@@ -155,7 +160,7 @@ assert(forDay('D489').includes('复验'));
 assert(forDay('D490').includes('F87'));
 module.exports={forDay};
 if(require.main===module){
-if(!arg)console.log([...stats,'124 个排位，97 个有底本，每格五场还差 '+remaining+' 场底本。',novels.join('，')+' 正文汉字。493 天提示与引用通过。'].join('\n'));
+if(!arg)console.log([...stats,'124 个排位，104 个有底本，每格五场还差 '+remaining+' 场底本。',novels.join('，')+' 正文汉字。493 天提示与引用通过。'].join('\n'));
 else if(/^D\d{3}$/.test(arg))console.log(forDay(arg));
 else if(/^[BQZY]$/.test(arg))console.log(lines.filter(t=>t[0][0]===arg).map(t=>t.join(' · ')).join('\n'));
 else{
