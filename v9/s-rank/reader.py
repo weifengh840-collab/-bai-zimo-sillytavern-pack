@@ -15,11 +15,12 @@ def table(path):
         return list(csv.DictReader(f))
 
 
-def parse():
+def parse(source=None, prefix="F"):
+    source = HERE / "story.txt" if source is None else Path(source)
     cal = {row['V9']: row for row in table('batch-01/calendar-120.csv')}
     old = {row['旧日']: row for row in table('batch-01/days-493.csv')}
     scenes = []
-    for ln, raw in enumerate((HERE / 'story.txt').read_text(encoding='utf8').splitlines(), 1):
+    for ln, raw in enumerate(source.read_text(encoding='utf8').splitlines(), 1):
         line = raw.strip()
         if not line:
             continue
@@ -32,7 +33,7 @@ def parse():
             datekey = match.group(1) if match else own
             focus = (num in GAMBLE and not
                      (refs.startswith('B5-') or refs.startswith('Z4-4')))
-            scene = dict(id=f'F{len(scenes)+1:02d}', day=day, old=datekey,
+            scene = dict(id=f'{prefix}{len(scenes)+1:02d}', day=day, old=datekey,
                          date=old[datekey]['实际日期'], anchor=own, slot=slot, title=title,
                          refs=refs, who=who, guard=guard, line=ln, focus=focus,
                          body=[], choices=[], post=[], pov=[], aside='')
