@@ -1,6 +1,18 @@
 # 《白子墨》V9
 
-### 本期试读　[替她说完](alibi/novel.md)
+### 本期试读　[赌神，添茶](last-table/novel.md)
+
+“亮了就算。手还压在上头也算。”白子墨在连赢两局前亲口定下的规矩，最后一手由唐沫兮替他放给全厅听。
+
+[终局分支](last-table/README.md)　·　[十个班次](last-table/shifts.csv)　·　[全部选择](last-table/table.txt)
+
+### 第一视角　[换我来说](elsewhere/novel.md)
+
+白子墨不在场的时候，她们在做什么？四位女主、尼克和黑爹交替讲述 56 个片段。可按人选读，也可接回原来的 120 日。
+
+[阅读说明与合篇入口](elsewhere/README.md)　·　[逐场目录](elsewhere/index.csv)　·　[个人线空档](elsewhere/gaps.csv)
+
+### 双视角　[替她说完](alibi/novel.md)
 
 “你不是设了赢了才响吗？”白子墨记得那台小机器有多难哄。他还不知道，自己后来夸了整整十分钟的那个人，早在八月就听过他亲口认输。
 
