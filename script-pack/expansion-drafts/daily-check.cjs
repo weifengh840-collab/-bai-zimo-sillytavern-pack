@@ -108,6 +108,9 @@ function longDay(id,forDay){
  const [,base,parallel,limit]=day.fields;
  const replace={
   D049:'20点封票。依固定原稿计票，千花尚不知原因',
+  D114:'《炽夜》演出受伤，倩云入院确诊腰椎横突骨折。救场照原稿，白没到院不发票据',
+  D115:'蔡家处理宣传撤换。黑老师获准才交修订音乐，没获准只核音轨',
+  D488:'白接手联系印刷铺，悠米撤下本人的代办。公共本保留待复验记录。已交接就由她主动安排下班',
   D168:'蔡母核退件中的外套与毛线。鞋的去向按 §207，已经归还则另走',
   D180:'核实编舞评定交接，取圆子。只答复听伴奏的邀请',
   D184:'倩云结束行程，约白下回听完录音',
@@ -145,6 +148,11 @@ else if(args[0])console.log(extract(args[0].toUpperCase(),args.includes('--voice
 else {
  const {forDay}=require('./route-check.cjs');
  for(const id of byId.keys())assert(longDay(id,forDay).includes('当日主线'));
+ assert(longDay('D114',forDay).includes('腰椎横突骨折'));
+ assert(!longDay('D114',forDay).includes('左踝'));
+ assert(!longDay('D115',forDay).includes('首次探视'));
+ assert(longDay('D488',forDay).includes('待复验'));
+ assert(longDay('D490',forDay).includes('F87'));
  assert(!longDay('D168',forDay).includes('核鞋盒交还'));
  assert(!longDay('D180',forDay).includes('T13'));
  assert(!longDay('D184',forDay).includes('她真正选择'));
